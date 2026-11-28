@@ -58,4 +58,7 @@ content/site.ts         ← edit me
 - The loader shows once per browser session.
 
 ## Deploy
-Push to GitHub and import the repo in Vercel. No configuration is needed. Add the Resend env vars there if you use them, and set `NEXT_PUBLIC_SITE_URL` for correct Open Graph URLs.
+
+**Netlify:** import the repo at app.netlify.com → Add new site → Import an existing project. `netlify.toml` already sets the build command, publish directory and Node version. Add any environment variables under Site configuration → Environment variables.
+
+**Vercel:** Push to GitHub and import the repo in Vercel. No configuration is needed. Add the Resend env vars there if you use them, and set `NEXT_PUBLIC_SITE_URL` for correct Open Graph URLs.
