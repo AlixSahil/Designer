@@ -41,7 +41,6 @@ export type Edit = {
 export const profile = {
   name: "Hrithik Paswan",
   firstName: "Hrithik",
-  wordmark: "HP",
   role: "Motion Designer & Video Editor",
   tagline: "Turning ideas into motion.",
   intro:

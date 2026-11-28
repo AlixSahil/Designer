@@ -3,6 +3,7 @@ import { longs, profile, shorts } from "@/content/site";
 import { PlayerProvider } from "@/components/ui/Player";
 import { VideoCard } from "@/components/ui/VideoCard";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Logo } from "@/components/ui/Logo";
 
 const nav = [
   { href: "#short-form", label: "Short form" },
@@ -37,9 +38,12 @@ export default function Home() {
       {/* Nav */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/75 backdrop-blur-md">
         <nav className="gutter flex h-16 items-center justify-between" aria-label="Primary">
-          <a href="#top" className="flex items-center gap-3" aria-label={`${profile.name}, back to top`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-fg font-display text-sm font-extrabold text-ink">{profile.wordmark}</span>
-            <span className="hidden font-display text-sm font-bold sm:block">{profile.name}</span>
+          <a href="#top" className="group flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
+            <Logo size={34} className="text-fg transition-transform duration-500 ease-[var(--ease-expo)] group-hover:-rotate-6" />
+            <span className="hidden flex-col leading-none sm:flex">
+              <span className="font-display text-sm font-bold tracking-tight">{profile.name}</span>
+              <span className="mt-1 text-[0.625rem] uppercase tracking-[0.2em] text-mute">Motion · Edit</span>
+            </span>
           </a>
           <div className="flex items-center gap-3 sm:gap-6">
           <ul className="flex items-center gap-3 sm:gap-7">

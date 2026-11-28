@@ -15,6 +15,8 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Section headings ("Short Form", "Long Form", "Let's make it move.") and the small text next to them | `app/page.tsx` |
 | Colours (the green accent, background) | `app/globals.css` |
 | Fonts | `app/layout.tsx` |
+| Logo (top left) | `components/ui/Logo.tsx` |
+| Browser-tab icon (favicon) and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
 
 > **Rule of thumb:** open `content/site.ts` first. 90% of updates are there.
 
@@ -87,7 +89,6 @@ Near the top of the file you'll find this block. Change the text **inside the qu
 export const profile = {
   name: "Hrithik Paswan",
   firstName: "Hrithik",             // shown on the first line of the big heading
-  wordmark: "HP",                   // the initials in the circle, top left
   role: "Motion Designer & Video Editor",
   tagline: "Turning ideas into motion.",
   intro: "I edit and animate short-form and long-form video…",
@@ -273,6 +274,7 @@ public/media/        ← your video files and images
 app/page.tsx         ← page layout and section headings
 app/globals.css      ← colours and styles
 app/layout.tsx       ← fonts and page title
+app/icon1.svg        ← favicon (plus icon2.png and apple-icon.png as image versions)
 components/ui/       ← video card, player and placeholder visuals
 netlify.toml         ← Netlify build settings (no need to touch)
 ```
