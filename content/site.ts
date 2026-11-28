@@ -57,6 +57,26 @@ export const profile = {
   ],
 };
 
+/* ─────────────────────────── SHOWREEL (16:9, 1920×1080) ────────────────── */
+/**
+ * Your main reel, shown big above the short-form videos.
+ * Add `video` (YouTube id or file) to make it playable. An optional `preview`
+ * (short muted loop) plays silently in the frame until someone clicks play.
+ */
+export const showreel: Edit = {
+  id: "showreel",
+  title: "Showreel",
+  category: "Showreel",
+  duration: "", // e.g. "1:30"
+  year: "2026",
+  media: {
+    // video: { type: "youtube", id: "YOUR_VIDEO_ID" },
+    // poster: "/media/showreel.jpg",
+    // preview: { mp4: "/media/showreel-preview.mp4" },
+    art: { variant: "lines", tint: "#C6FF3D", label: "REEL" },
+  },
+};
+
 /* ─────────────────────── SHORT FORM (vertical 9:16) ────────────────────── */
 
 export const shorts: Edit[] = [

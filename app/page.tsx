@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { longs, profile, shorts } from "@/content/site";
+import { longs, profile, shorts, showreel } from "@/content/site";
 import { PlayerProvider } from "@/components/ui/Player";
 import { VideoCard } from "@/components/ui/VideoCard";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
+import { Showreel } from "@/components/ui/Showreel";
 
 const nav = [
   { href: "#short-form", label: "Short form" },
@@ -80,7 +81,7 @@ export default function Home() {
                 {profile.location && <span className="label text-mute">{profile.location}</span>}
               </div>
               <div className="flex flex-wrap gap-3">
-                <a href="#short-form" className="label inline-flex h-12 items-center gap-2 rounded-full bg-acid px-6 text-on-acid transition-colors hover:bg-fg hover:text-ink">
+                <a href="#showreel" className="label inline-flex h-12 items-center gap-2 rounded-full bg-acid px-6 text-on-acid transition-colors hover:bg-fg hover:text-ink">
                   Watch my work <ArrowDown className="size-4" />
                 </a>
                 <a href="#contact" className="label inline-flex h-12 items-center rounded-full border border-line px-6 transition-colors hover:border-fg">
@@ -88,6 +89,14 @@ export default function Home() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Showreel */}
+        <section className="gutter pt-16 md:pt-24" aria-labelledby="showreel">
+          <SectionTitle id="showreel" title="Showreel" note={[showreel.year, showreel.duration].filter(Boolean).join(" · ") || "Best of my work"} />
+          <div className="mt-8 md:mt-10">
+            <Showreel reel={showreel} />
           </div>
         </section>
 

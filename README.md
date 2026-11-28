@@ -199,6 +199,33 @@ Copy an existing entry, from `{` to the matching `},`, paste it where you want i
 
 Delete its entry, from `{` to the matching `},`.
 
+
+## Your showreel (`content/site.ts` → `showreel`)
+
+The big 16:9 frame above the short-form videos. Export your reel at **1920×1080** so it fills the frame exactly.
+
+```ts
+export const showreel: Edit = {
+  id: "showreel",
+  title: "Showreel",
+  category: "Showreel",
+  duration: "1:30",            // shown bottom-right of the frame and next to the heading
+  year: "2026",
+  media: {
+    video: { type: "youtube", id: "YOUR_VIDEO_ID" },   // or { type: "file", mp4: "/media/showreel.mp4" }
+    poster: "/media/showreel.jpg",                     // optional, 1920×1080 still frame
+    preview: { mp4: "/media/showreel-preview.mp4" },   // optional silent loop that plays in the frame
+    art: { variant: "lines", tint: "#C6FF3D", label: "REEL" },
+  },
+};
+```
+
+- In the file, the `video`, `poster` and `preview` lines start with `//`, which switches them off. **Delete the `//`** at the start of a line to switch it on, then put in your own ID or file name.
+- Until a `video` is added, the frame shows "1920 × 1080 · Showreel coming soon".
+- Clicking play loads the reel **inside the frame**, so visitors stay on the page.
+- A `preview` makes the frame feel alive, but keep it short (5–10 s) and small (under ~3 MB). Without one, the poster (or YouTube thumbnail) is shown.
+- The hero's **Watch my work** button scrolls to the showreel.
+
 ---
 
 ## Changing section headings (`app/page.tsx`)
@@ -207,6 +234,7 @@ Search the file (Ctrl/Cmd + F) for the text you see on the site and change it:
 
 | On the site | Search for |
 | --- | --- |
+| Showreel | `title="Showreel"` |
 | Short Form | `title="Short Form"` |
 | 5 vertical edits · Reels / Shorts / TikTok | `vertical edits` |
 | Long Form | `title="Long Form"` |
