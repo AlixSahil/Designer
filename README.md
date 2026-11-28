@@ -1,64 +1,36 @@
-# Motion Designer Portfolio
+# Hrithik Paswan: Portfolio
 
-A dark, cinematic portfolio for a motion designer and video editor.
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP + ScrollTrigger, Motion, Lenis, React Hook Form and Zod.
+A fast, single-page video portfolio: intro → short-form edits → long-form films → contact.
+Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4. The page is prerendered as static HTML; the only client-side JavaScript is the video cards and the player.
 
-## Getting started
+## Run locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
 ```
 
-## Make it yours
+## Update the content
 
-**All content lives in [`content/site.ts`](content/site.ts):** profile, about, services, toolbox, testimonials, projects and short-form pieces.
-Everything that ships is placeholder copy. Replace it with real details. Don't publish made-up clients, numbers or testimonials.
-If you leave `testimonials` as an empty array, that section is hidden.
+Everything is in [`content/site.ts`](content/site.ts):
 
-### Media
-Every project or short takes a `media` object:
+- `profile`: name, role, intro, email, location, social links
+- `shorts`: vertical (9:16) edits
+- `longs`: horizontal (16:9) films
+
+Each video takes a `media` object:
 
 | field | what it does |
 | --- | --- |
-| `poster` | Still image (`/media/...` in `public/`, or a Cloudinary URL) |
-| `preview` | `{ mp4, webm }`: short muted loop that plays on hover |
-| `video` | `{ type: "file", mp4, webm }` or `{ type: "youtube", id }`: the full piece (modal and project page) |
-| `art` | Generated SVG visual used when no poster or preview is set |
+| `poster` | Thumbnail image, e.g. `/media/my-edit.jpg` (file in `public/media/`) |
+| `preview` | `{ mp4 }`: short muted loop that plays on hover (desktop) |
+| `video` | `{ type: "youtube", id }` or `{ type: "file", mp4 }`: opens in the player |
 
-Previews load lazily the first time they are hovered. The hero showreel lives in `profile.showreel`.
-With no showreel set, the hero uses a generative canvas.
+With a YouTube `video` and no `poster`, the YouTube thumbnail is used automatically.
 
-### Contact form
-Validated with Zod (shared schema in `lib/contact-schema.ts`). To deliver email server-side, copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
-Without those, the form opens the visitor's mail client with the message already filled in (mailto fallback).
+**Keep it fast:** use compressed JPG/WebP posters (~200 KB), keep hover previews to 3–6 s and under ~2 MB, and host full-length films on YouTube. Nothing loads a video until someone hovers or clicks it.
 
-## Structure
+## Deploy (Netlify)
 
-```
-app/
-  layout.tsx            fonts, providers, nav, footer, grain
-  template.tsx          route transition (curtain)
-  page.tsx              home: section order
-  work/[slug]/          project detail pages (statically generated)
-  api/contact/route.ts  optional Resend integration
-components/
-  providers/            SmoothScroll (Lenis ↔ GSAP ticker), Cursor, Loader
-  sections/             Nav, Hero, Marquee, SelectedWork, ShortForm, LongForm, About, Services, Toolbox, Testimonials, Contact, Footer
-  ui/                   Button, Magnetic, Reveal, MediaFrame, VideoModal, Artwork, HeroCanvas, Timecode
-content/site.ts         ← edit me
-```
-
-## Motion notes
-- Lenis runs on GSAP's ticker and feeds `ScrollTrigger.update`, so scroll animations share one clock.
-- All GSAP work goes through `useGSAP` and `gsap.matchMedia`, so it is cleaned up on unmount and switched off under `prefers-reduced-motion`.
-- The custom cursor and magnetic effects only run on fine-pointer, hover-capable devices.
-- The long-form section scrubs sideways while pinned, on large screens only. It follows native scroll and never takes over the wheel.
-- The loader shows once per browser session.
-
-## Deploy
-
-**Netlify:** import the repo at app.netlify.com → Add new site → Import an existing project. `netlify.toml` already sets the build command, publish directory and Node version. Add any environment variables under Site configuration → Environment variables.
-
-**Vercel:** Push to GitHub and import the repo in Vercel. No configuration is needed. Add the Resend env vars there if you use them, and set `NEXT_PUBLIC_SITE_URL` for correct Open Graph URLs.
+Netlify builds from the `main` branch using `netlify.toml`. Every push to `main` updates the live site.
+Set `NEXT_PUBLIC_SITE_URL` to the live address under Site configuration → Environment variables for correct link previews.
