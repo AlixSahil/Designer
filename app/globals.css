@@ -1,19 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #090909;
-  --color-ink-2: #111111;
-  --color-fg: #f5f5f5;
-  --color-mute: #929292;
+  /* Night (default) palette. Day values are below. */
+  --color-ink: #090909;      /* page background */
+  --color-ink-2: #111111;    /* card background */
+  --color-fg: #f5f5f5;       /* main text */
+  --color-mute: #929292;     /* secondary text */
   --color-dim: #5c5c5c;
-  --color-acid: #c6ff3d;
   --color-line: rgba(255, 255, 255, 0.12);
+  --color-acid: #c6ff3d;     /* accent fill (buttons, dots) */
+  --color-accent: #c6ff3d;   /* accent text */
+  --color-on-acid: #090909;  /* text on accent fill */
 
   --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+
+/* Day palette: chosen with the toggle, or by the device when nothing was chosen. */
+[data-theme="day"] {
+  --color-ink: #f4f4f0;
+  --color-ink-2: #e8e8e2;
+  --color-fg: #0e0e0e;
+  --color-mute: #5f5f5a;
+  --color-dim: #9a9a94;
+  --color-line: rgba(0, 0, 0, 0.12);
+  --color-accent: #4f7a00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-ink: #f4f4f0;
+    --color-ink-2: #e8e8e2;
+    --color-fg: #0e0e0e;
+    --color-mute: #5f5f5a;
+    --color-dim: #9a9a94;
+    --color-line: rgba(0, 0, 0, 0.12);
+    --color-accent: #4f7a00;
+    color-scheme: light;
+  }
+}
+:root { color-scheme: dark; }
 
 @layer base {
   html {
@@ -22,10 +52,10 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
-  body { background: var(--color-ink); font-family: var(--font-sans); overflow-x: clip; }
+  body { background: var(--color-ink); color: var(--color-fg); font-family: var(--font-sans); overflow-x: clip; transition: background-color .35s ease, color .35s ease; }
   [id] { scroll-margin-top: 5.5rem; }
-  ::selection { background: var(--color-acid); color: var(--color-ink); }
-  :focus-visible { outline: 1px solid var(--color-acid); outline-offset: 3px; }
+  ::selection { background: var(--color-acid); color: var(--color-on-acid); }
+  :focus-visible { outline: 1px solid var(--color-accent); outline-offset: 3px; }
   button { cursor: pointer; }
 }
 
@@ -36,7 +66,7 @@
   text-transform: uppercase;
 }
 @utility gutter { padding-inline: clamp(1rem, 4vw, 3.5rem); }
-@utility text-outline { -webkit-text-stroke: 1px rgba(245, 245, 245, 0.5); color: transparent; }
+@utility text-outline { -webkit-text-stroke: 1px color-mix(in srgb, var(--color-fg) 55%, transparent); color: transparent; }
 
 /* One short entrance on load, CSS only (no JS, no waiting). */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }

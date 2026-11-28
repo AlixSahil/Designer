@@ -26,15 +26,15 @@ export function VideoCard({ edit, vertical = false, sizes }: { edit: Edit; verti
         <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]">
           <MediaFrame media={edit.media} playing={hover} sizes={sizes} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-        <span className="label absolute right-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-fg/90 backdrop-blur-sm">{edit.duration}</span>
-        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-ink/40 backdrop-blur-sm transition-all duration-500 group-hover:scale-110 group-hover:border-acid group-hover:bg-acid group-hover:text-ink">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+        <span className="label absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-white/90 backdrop-blur-sm">{edit.duration}</span>
+        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm transition-all duration-500 group-hover:scale-110 group-hover:border-acid group-hover:bg-acid group-hover:text-on-acid">
           <Play className="size-5 translate-x-px" strokeWidth={1.75} />
         </span>
         {vertical && (
           <span className="absolute inset-x-0 bottom-0 p-4 text-left">
             <span className="label block text-acid">{edit.category}</span>
-            <span className="mt-1 block font-display text-lg font-bold leading-tight">{edit.title}</span>
+            <span className="mt-1 block font-display text-lg font-bold leading-tight text-white">{edit.title}</span>
           </span>
         )}
       </button>

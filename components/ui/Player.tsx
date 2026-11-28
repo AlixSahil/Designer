@@ -58,7 +58,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
               ref={closeBtn}
               onClick={close}
               aria-label="Close video"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors hover:border-acid hover:text-acid"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent"
             >
               <X className="size-5" strokeWidth={1.5} />
             </button>

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { longs, profile, shorts } from "@/content/site";
 import { PlayerProvider } from "@/components/ui/Player";
 import { VideoCard } from "@/components/ui/VideoCard";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const nav = [
   { href: "#short-form", label: "Short form" },
@@ -34,19 +35,22 @@ export default function Home() {
   return (
     <PlayerProvider>
       {/* Nav */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-ink/75 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/75 backdrop-blur-md">
         <nav className="gutter flex h-16 items-center justify-between" aria-label="Primary">
           <a href="#top" className="flex items-center gap-3" aria-label={`${profile.name}, back to top`}>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-fg font-display text-sm font-extrabold text-ink">{profile.wordmark}</span>
             <span className="hidden font-display text-sm font-bold sm:block">{profile.name}</span>
           </a>
-          <ul className="flex items-center gap-4 sm:gap-7">
+          <div className="flex items-center gap-3 sm:gap-6">
+          <ul className="flex items-center gap-3 sm:gap-7">
             {nav.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="label text-mute transition-colors hover:text-fg">{n.label}</a>
               </li>
             ))}
           </ul>
+          <ThemeToggle />
+          </div>
         </nav>
       </header>
 
@@ -54,12 +58,12 @@ export default function Home() {
         {/* Hero: who, what, and a way straight to the work */}
         <section className="gutter relative flex min-h-[78svh] flex-col justify-end pb-14 pt-28 md:min-h-[86svh] md:pb-20" aria-label="Introduction">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_20%,rgba(198,255,61,0.09),transparent_70%)]" />
-          <p className="rise label text-acid" style={{ ["--d" as string]: "0.05s" }}>{profile.role}</p>
+          <p className="rise label text-accent" style={{ ["--d" as string]: "0.05s" }}>{profile.role}</p>
           <h1 className="rise mt-5 font-display text-[clamp(3.25rem,12.5vw,12rem)] font-extrabold leading-[0.86] tracking-[-0.055em]" style={{ ["--d" as string]: "0.12s" }}>
             {profile.firstName}
             <br />
             <span className="text-outline">{profile.name.split(" ").slice(1).join(" ")}</span>
-            <span className="text-acid">.</span>
+            <span className="text-accent">.</span>
           </h1>
           <div className="rise mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12 md:items-end" style={{ ["--d" as string]: "0.25s" }}>
             <div className="md:col-span-6">
@@ -72,7 +76,7 @@ export default function Home() {
                 {profile.location && <span className="label text-mute">{profile.location}</span>}
               </div>
               <div className="flex flex-wrap gap-3">
-                <a href="#short-form" className="label inline-flex h-12 items-center gap-2 rounded-full bg-acid px-6 text-ink transition-colors hover:bg-fg">
+                <a href="#short-form" className="label inline-flex h-12 items-center gap-2 rounded-full bg-acid px-6 text-on-acid transition-colors hover:bg-fg hover:text-ink">
                   Watch my work <ArrowDown className="size-4" />
                 </a>
                 <a href="#contact" className="label inline-flex h-12 items-center rounded-full border border-line px-6 transition-colors hover:border-fg">
@@ -112,16 +116,16 @@ export default function Home() {
           <div className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <h2 id="contact-title" className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-                Let&apos;s make it <span className="text-acid">move.</span>
+                Let&apos;s make it <span className="text-accent">move.</span>
               </h2>
-              <a href={`mailto:${profile.email}`} className="mt-6 inline-block font-display text-xl font-bold underline decoration-line underline-offset-8 transition-colors hover:text-acid hover:decoration-acid md:text-3xl">
+              <a href={`mailto:${profile.email}`} className="mt-6 inline-block font-display text-xl font-bold underline decoration-line underline-offset-8 transition-colors hover:text-accent hover:decoration-accent md:text-3xl">
                 {profile.email}
               </a>
             </div>
             <ul className="flex flex-wrap gap-2 md:col-span-5 md:justify-end">
               {profile.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm transition-colors hover:border-acid hover:text-acid">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm transition-colors hover:border-accent hover:text-accent">
                     {s.label} <ArrowUpRight className="size-3.5" />
                   </a>
                 </li>

@@ -14,11 +14,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#090909", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#090909" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f4f0" },
+  ],
+  colorScheme: "dark light",
+};
+
+/** Runs before paint: applies the saved choice, otherwise the device setting. */
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia('(prefers-color-scheme: light)'),s=localStorage.getItem('theme');function a(){var t=localStorage.getItem('theme');d.dataset.theme=t||(m.matches?'day':'night')}a();m.addEventListener('change',function(){if(!localStorage.getItem('theme'))a()})}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable}`}>
+    <html lang="en" className={`${syne.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

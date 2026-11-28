@@ -229,7 +229,13 @@ At the top of the file:
 --color-acid: #c6ff3d;   /* green accent */
 ```
 
-Change a colour code and the whole site follows.
+Those are the **night** colours. The **day** colours are a little further down in the same file, under `[data-theme="day"]` (and repeated under `prefers-color-scheme: light`, which applies when a visitor hasn't picked a mode). Change both copies the same way.
+`--color-accent` is the green used for text; it's darker in day mode so it stays readable on the light background.
+
+### Day / night mode
+
+The sun/moon button in the top bar switches modes. On a first visit the site follows the visitor's device setting; after they click, their choice is remembered in their browser.
+The toggle button lives in `components/ui/ThemeToggle.tsx`.
 
 ---
 
