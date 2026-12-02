@@ -252,7 +252,7 @@ These optional fields add a case study. **Only fill in what's true; anything lef
 
 All in `content/site.ts`:
 
-- **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, short, bg, fg }`: `short` is the 2-letter tile and `bg`/`fg` its colours. After Effects, Premiere Pro, Photoshop and Illustrator are on; more are commented out (uncomment to add). **Keep only software you really use.** Delete every line to hide the banner.
+- **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, short, bg, fg }`: `short` is the 2-letter tile and `bg`/`fg` its colours. It lists Photoshop, Illustrator, Premiere Pro, After Effects, Claude, Gemini, Kling AI, Seedance and Higgsfield. Add a line to add a tool, delete a line to remove one, or delete every line to hide the banner.
 - **`story`**: the short "About" text (`heading` + 2–3 sentences). Rewrite it in your own voice.
 - **`capabilities`**: the "My capabilities" pills. Each is `{ title, icon }`, with `icon` one of `sparkle`, `burst`, `star`, `play`, `heart`, `bolt`.
 - **`testimonials`**: **hidden while empty.** Add a genuine quote (`{ quote: "…", name: "…", company: "…" }`) and the first one appears in the contact area.

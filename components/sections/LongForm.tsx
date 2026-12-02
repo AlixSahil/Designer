@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { Play } from "lucide-react";
 import { longs, type Edit } from "@/content/site";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -11,10 +11,10 @@ import { useViewer } from "@/components/ui/Viewer";
 export function LongForm() {
   return (
     <section id="long-form-section" className="gutter pt-20 md:pt-28" aria-labelledby="long-form">
-      <SectionHead id="long-form" index="(02)" label="Landscape · 16:9" title="Long Form" note={`${longs.length} films · Brand / Promo / Documentary`} />
+      <SectionHead id="long-form" index="(02)" label="Landscape · 16:9" title="Long Form" />
       <div className="mt-8 grid gap-x-6 gap-y-10 md:mt-10 md:grid-cols-2">
         {longs.map((p, i) => (
-          <div key={p.id} className={i % 2 ? "md:translate-y-10" : ""}>
+          <div key={p.id} className={i % 2 ? "md:translate-y-8" : ""}>
             <Project p={p} i={i} />
           </div>
         ))}
@@ -26,7 +26,6 @@ export function LongForm() {
 function Project({ p, i }: { p: Edit; i: number }) {
   const [hover, setHover] = useState(false);
   const open = useViewer();
-  const num = String(i + 1).padStart(2, "0");
   const meta = [p.category, p.year].filter(Boolean).join(" · ");
 
   return (
@@ -49,17 +48,11 @@ function Project({ p, i }: { p: Edit; i: number }) {
             {/* Letterbox bars close in on hover */}
             <span className="absolute inset-x-0 top-0 h-0 bg-black transition-[height] duration-700 ease-[var(--ease-expo)] group-hover:h-[7%]" />
             <span className="absolute inset-x-0 bottom-0 h-0 bg-black transition-[height] duration-700 ease-[var(--ease-expo)] group-hover:h-[7%]" />
+            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-500 ease-[var(--ease-expo)] group-hover:scale-110 group-hover:border-acid group-hover:bg-acid group-hover:text-on-acid">
+              <Play className="size-5 translate-x-0.5" fill="currentColor" />
+            </span>
             <span className="label absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{p.duration}</span>
           </div>
-        </div>
-        <div className="mt-4 flex items-baseline justify-between gap-4">
-          <div className="flex items-baseline gap-3">
-            <span className="label text-accent">{num}</span>
-            <h3 className="font-display text-xl font-bold tracking-[-0.02em] transition-colors group-hover:text-accent md:text-2xl">{p.title}</h3>
-          </div>
-          <span className="label inline-flex shrink-0 items-center gap-1 text-mute">
-            {meta} <ArrowUpRight className="size-3.5 transition-transform duration-500 group-hover:rotate-45" />
-          </span>
         </div>
       </button>
     </article>

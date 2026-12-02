@@ -32,7 +32,7 @@ export function ShortForm() {
   return (
     <section ref={root} id="short-form-section" className="pt-20 md:pt-28" aria-labelledby="short-form">
       <div className="gutter">
-        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" note={`${shorts.length} edits · Reels / Shorts / TikTok`} />
+        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" />
       </div>
       <div className="gutter mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:mt-10 md:justify-between md:gap-0 md:overflow-visible md:pb-8" data-lenis-prevent-touch>
         {shorts.map((s, i) => (
@@ -69,17 +69,11 @@ function ShortCard({ s, i }: { s: Edit; i: number }) {
         <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.06]">
           <MediaFrame media={s.media} playing={playing} sizes="(min-width: 768px) 22vw, 66vw" />
         </div>
-        <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/0 to-black/30" />
+        <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/30" />
         <span className="label absolute left-3 top-3 text-white/70">{String(i + 1).padStart(2, "0")}</span>
         <span className="label absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{s.duration}</span>
-        {/* Details overlay: title always, extra line slides in on hover */}
-        <span className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <span className="label block text-acid">{s.category}</span>
-          <span className="mt-1.5 block font-display text-lg font-bold leading-tight md:text-xl">{s.title}</span>
-          <span className="label mt-2 flex items-center gap-2 text-white/70 opacity-0 transition-all duration-500 ease-[var(--ease-expo)] group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-acid text-on-acid"><Play className="size-3 translate-x-px" fill="currentColor" /></span>
-            Watch · 9:16
-          </span>
+        <span className="absolute bottom-4 left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-acid text-on-acid transition-all duration-500 ease-[var(--ease-expo)] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <Play className="size-4 translate-x-px" fill="currentColor" />
         </span>
       </button>
       {hasPreview && (

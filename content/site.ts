@@ -145,17 +145,16 @@ export const capabilities: { title: string; icon: CapIconName }[] = [
  * `short` is the 2-letter tile, `bg`/`fg` are the tile colours.
  */
 export const tools: { name: string; short: string; bg: string; fg: string }[] = [
-  { name: "After Effects", short: "Ae", bg: "#00005B", fg: "#9999FF" },
-  { name: "Premiere Pro", short: "Pr", bg: "#00005B", fg: "#9999FF" },
-  { name: "Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
-  { name: "Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
-  // { name: "Media Encoder", short: "Me", bg: "#00005B", fg: "#9999FF" },
-  // { name: "Audition", short: "Au", bg: "#00005B", fg: "#9999FF" },
-  // { name: "Blender", short: "Bl", bg: "#1F1A14", fg: "#F5792A" },
-  // { name: "Cinema 4D", short: "C4", bg: "#0B1A33", fg: "#5B8CFF" },
-  // { name: "DaVinci Resolve", short: "Dv", bg: "#1A1A1A", fg: "#E9E9E9" },
-  // { name: "Figma", short: "Fg", bg: "#1E1E1E", fg: "#A259FF" },
-];
+  { name: "Adobe Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
+  { name: "Adobe Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
+  { name: "Adobe Premiere Pro", short: "Pr", bg: "#00005B", fg: "#9999FF" },
+  { name: "Adobe After Effects", short: "Ae", bg: "#00005B", fg: "#9999FF" },
+  { name: "Claude", short: "Cl", bg: "#2A1810", fg: "#E8825A" },
+  { name: "Gemini", short: "Ge", bg: "#0E1A33", fg: "#8AB4F8" },
+  { name: "Kling AI", short: "Kl", bg: "#10251C", fg: "#4ADE9B" },
+  { name: "Seedance", short: "Sd", bg: "#0B2230", fg: "#3FD0E0" },
+  { name: "Higgsfield", short: "Hf", bg: "#1E1A08", fg: "#E8E15A" },
+]
 
 /* ───────────────────────────── TESTIMONIALS ────────────────────────────── */
 /** Only genuine quotes. While empty nothing shows; the first quote appears in the contact area. */
