@@ -10,11 +10,11 @@ import { useViewer } from "@/components/ui/Viewer";
 
 /* Desktop: a staggered row of different widths and heights that drift at different speeds. */
 const layout = [
-  { w: "md:w-[23%]", mt: "md:mt-0", speed: -6 },
-  { w: "md:w-[17%]", mt: "md:mt-28", speed: 8 },
-  { w: "md:w-[20%]", mt: "md:mt-10", speed: -3 },
-  { w: "md:w-[16%]", mt: "md:mt-40", speed: 10 },
-  { w: "md:w-[17%]", mt: "md:mt-16", speed: 2 },
+  { w: "md:w-[19%]", mt: "md:mt-0", speed: -3 },
+  { w: "md:w-[19%]", mt: "md:mt-8", speed: 3 },
+  { w: "md:w-[19%]", mt: "md:mt-0", speed: -2 },
+  { w: "md:w-[19%]", mt: "md:mt-8", speed: 3 },
+  { w: "md:w-[19%]", mt: "md:mt-0", speed: -3 },
 ];
 
 export function ShortForm() {
@@ -30,11 +30,11 @@ export function ShortForm() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="pt-28 md:pt-44" aria-labelledby="short-form">
+    <section ref={root} id="short-form-section" className="pt-20 md:pt-28" aria-labelledby="short-form">
       <div className="gutter">
-        <SectionHead id="short-form" index="(02)" label="Vertical · 9:16" title="Short Form" note={`${shorts.length} edits · Reels / Shorts / TikTok`} />
+        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" note={`${shorts.length} edits · Reels / Shorts / TikTok`} />
       </div>
-      <div className="gutter mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:mt-16 md:justify-between md:gap-0 md:overflow-visible md:pb-20" data-lenis-prevent-touch>
+      <div className="gutter mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:mt-10 md:justify-between md:gap-0 md:overflow-visible md:pb-8" data-lenis-prevent-touch>
         {shorts.map((s, i) => (
           <div key={s.id} data-speed={layout[i % layout.length].speed} className={`sf-item w-[66vw] shrink-0 snap-start sm:w-[40vw] ${layout[i % layout.length].w} ${layout[i % layout.length].mt}`}>
             <div data-mask style={{ ["--d" as string]: `${i * 0.08}s` }}>

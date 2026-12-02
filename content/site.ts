@@ -113,39 +113,8 @@ export const longs: Edit[] = [
   { id: "l4", title: "Season Promo", category: "Promo", duration: "1:30", year: "2024", media: { art: { variant: "type", tint: "#F4F1EA", label: "SP" } } },
 ];
 
-/* ───────────────────────────────── ABOUT ───────────────────────────────── */
-/**
- * Written from your own intro line. Rewrite it in your voice and add real details
- * (where you're based, how you started) when you're ready. No facts are invented here.
- */
-export const about = {
-  heading: "Behind every frame, there's a story.",
-  portrait: "", // e.g. "/media/portrait.jpg". Leave empty for the typographic layout
-  lead:
-    "I'm Hrithik Paswan, a motion designer and video editor. I build videos the way a story is told: a hook that earns the next second, a rhythm that carries you through, and an ending that lands.",
-  paragraphs: [
-    "Editing and motion are where I think best. A cut on the right beat, a transition that hides its seams, type that moves with the music: these small decisions are what make people keep watching.",
-    "I care about the details most people only feel: timing, pacing, sound and the frame-to-frame flow. Every project is a chance to sharpen that craft, and I'm always learning new tools and techniques to make the next edit better than the last.",
-  ],
-  details: [
-    { label: "Role", value: "Motion Designer & Video Editor" },
-    { label: "Formats", value: "Short-form · Long-form" },
-    { label: "Focus", value: "Timing · Transitions · Story" },
-  ],
-};
-
-/* ──────────────────────────────── PROCESS ──────────────────────────────── */
-
-export const process = [
-  { title: "Discover", body: "Understand the brief, audience, and creative direction." },
-  { title: "Concept", body: "Develop the visual approach and storytelling idea." },
-  { title: "Create", body: "Bring the concept to life through editing, animation, and motion design." },
-  { title: "Refine", body: "Polish timing, transitions, sound, and visual details." },
-  { title: "Deliver", body: "Prepare the final creative output for the intended platform." },
-];
-
-/* ────────────────────────────── CAPABILITIES ───────────────────────────── */
-/** Keep only what you actually offer. Add more from the commented list below. */
+/* ──────────────────────────────── SKILLS ───────────────────────────────── */
+/** Shown as small tags in the hero. Keep only what you actually offer; more options are commented out below. */
 export const services: { title: string; description: string }[] = [
   { title: "Motion Design", description: "Animated graphics, titles and transitions that give a video its energy." },
   { title: "Video Editing", description: "Story-first cuts with pacing, rhythm and sound that keep people watching." },
@@ -158,10 +127,7 @@ export const services: { title: string; description: string }[] = [
 ];
 
 /* ──────────────────────────────── TOOLBOX ──────────────────────────────── */
-/**
- * Hidden until you list the tools you actually use. Uncomment the ones you use.
- * (`short` is the 2-letter tile shown as the icon.)
- */
+/** Hidden until you list the tools you actually use: uncomment them. They appear as tags after the skills. */
 export const tools: { name: string; short: string; color: string }[] = [
   // { name: "After Effects", short: "Ae", color: "#9999FF" },
   // { name: "Premiere Pro", short: "Pr", color: "#9999FF" },
@@ -173,7 +139,7 @@ export const tools: { name: string; short: string; color: string }[] = [
 ];
 
 /* ───────────────────────────── TESTIMONIALS ────────────────────────────── */
-/** Only genuine quotes. The section stays hidden while this list is empty. */
+/** Only genuine quotes. While empty nothing shows; the first quote appears in the contact area. */
 export const testimonials: { quote: string; name: string; company: string; project?: string }[] = [];
 
 /* ──────────────────────────────── CONTACT ──────────────────────────────── */
@@ -184,4 +150,3 @@ export const contact = {
   tagline: "Made with intention. Designed to move.",
 };
 
-export const marquee = ["Motion Design", "Video Editing", "Short Form", "Long Form", "Visual Storytelling"];

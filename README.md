@@ -12,10 +12,9 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Name, headline, intro, email, location, social links | `content/site.ts` → `profile` |
 | Showreel, short-form and long-form **videos** | `content/site.ts` → `showreel`, `shorts`, `longs` |
 | Project details (description, objective, tools, extra frames) | `content/site.ts` → `longs` |
-| About text, process steps, services, tools, testimonials, contact text | `content/site.ts` → `about`, `process`, `services`, `tools`, `testimonials`, `contact` |
-| Scrolling words under the hero | `content/site.ts` → `marquee` |
-| Video files, thumbnails, portrait | put them in `public/media/` |
-| Section headings ("Showreel", "What I do." …) | the matching file in `components/sections/` (see below) |
+| Skill tags, tools, testimonial, contact text | `content/site.ts` → `services`, `tools`, `testimonials`, `contact` |
+| Video files and thumbnails | put them in `public/media/` |
+| Section headings ("Short Form", "Long Form") | the matching file in `components/sections/` (see below) |
 | Colours | `app/globals.css` |
 | Fonts | `app/layout.tsx` |
 | Logo (top left) | `components/ui/Logo.tsx` |
@@ -203,7 +202,7 @@ Delete its entry, from `{` to the matching `},`.
 
 ## Your showreel (`content/site.ts` → `showreel`)
 
-The big 16:9 frame above the short-form videos. Export your reel at **1920×1080** so it fills the frame exactly.
+The 16:9 player on the right of the first screen (below the intro on phones). Export your reel at **1920×1080** so it fills the frame exactly.
 
 ```ts
 export const showreel: Edit = {
@@ -224,8 +223,7 @@ export const showreel: Edit = {
 - In the file, the `video`, `poster` and `preview` lines start with `//`, which switches them off. **Delete the `//`** at the start of a line to switch it on, then put in your own ID or file name.
 - Until a `video` is added, the frame shows "Showreel coming soon · 1920 × 1080".
 - Clicking play loads the reel **inside the frame**. Your own MP4 gets the site's custom controls (play/pause, seek bar, time, mute, fullscreen; keyboard: space, ←/→, M, F). A YouTube reel uses YouTube's player.
-- A `preview` also plays silently in the small reel window in the hero. Keep it short (5–10 s) and small (under ~3 MB).
-- The hero's **Watch showreel** button and the hero reel window both scroll to the showreel.
+- A `preview` plays silently in the frame until someone presses play. Keep it short (5–10 s) and small (under ~3 MB).
 
 ---
 
@@ -250,33 +248,26 @@ These optional fields add a case study. **Only fill in what's true; anything lef
 
 ---
 
-## About, process, capabilities, tools, testimonials, contact
+## Skills, tools, testimonial, contact text
 
 All in `content/site.ts`:
 
-- **`about`**: heading, `lead` (big first paragraph), `paragraphs`, `details` (the small label/value list), and `portrait` (e.g. `"/media/portrait.jpg"`; leave `""` to show the typographic monogram card instead). The text is written from your own intro line, so rewrite it in your voice.
-- **`process`**: the five timeline steps (title + one line each).
-- **`services`**: the "What I do." list. Keep only what you actually offer; more options are commented out underneath.
-- **`tools`**: **hidden until you add tools.** Uncomment the lines for the software you really use.
-- **`testimonials`**: **hidden while empty.** Only add genuine quotes: `{ quote: "…", name: "…", company: "…", project: "…" }`.
+- **`services`**: your skills, shown as small tags in the hero. Keep only what you actually offer (more options are commented out underneath).
+- **`tools`**: **hidden until you add tools.** Uncomment the software you really use; it appears as tags after your skills.
+- **`testimonials`**: **hidden while empty.** Add a genuine quote (`{ quote: "…", name: "…", company: "…" }`) and the first one appears in the contact area.
 - **`contact`**: the "Let's make it move." heading, the line under it, and the footer tagline.
-- **`marquee`**: the words in the scrolling strip under the hero.
 
 ---
 
 ## Changing section headings
 
-Most headings are set where each section is built. Open the file and search for the text:
-
 | Heading on the site | File |
 | --- | --- |
-| Showreel | `components/sections/Showreel.tsx` |
+| Hero headline ("Turning ideas into motion.") | `content/site.ts` → `profile.headline` |
 | Short Form | `components/sections/ShortForm.tsx` |
 | Long Form | `components/sections/LongForm.tsx` |
-| How a frame comes to life. | `components/sections/Process.tsx` |
-| What I do. | `components/sections/Capabilities.tsx` |
-| Behind every frame… / Let's make it move. | `content/site.ts` (`about.heading`, `contact.heading`) |
-| Nav links (Work / About / Process / Contact) | `components/sections/Nav.tsx` |
+| Let's make it move. | `content/site.ts` → `contact.heading` |
+| Nav links (Reel / Short form / Long form / Contact) | `components/sections/Nav.tsx` |
 
 ## Changing colours (`app/globals.css`)
 
@@ -331,7 +322,7 @@ public/media/               ← your video files, thumbnails and portrait
 app/page.tsx                ← order of the sections
 app/layout.tsx              ← fonts, page title, theme start-up
 app/globals.css             ← colours, animations
-components/sections/        ← one file per section (Nav, Hero, Showreel, ShortForm, LongForm, About, Process, Capabilities, Contact, Footer, Marquee)
+components/sections/        ← Nav, Hero (intro + showreel), ShortForm, LongForm, Contact (contact + footer)
 components/ui/VideoPlayer   ← the video player with custom controls
 components/ui/Viewer        ← full-screen short-form viewer and project view
 components/providers/       ← smooth scrolling and custom cursor

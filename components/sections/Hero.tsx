@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, Play } from "lucide-react";
-import { profile, showreel } from "@/content/site";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { MediaFrame } from "@/components/ui/MediaFrame";
+import { useEffect, useState } from "react";
+import { profile, services, showreel, tools } from "@/content/site";
+import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
@@ -41,85 +39,51 @@ function Timecode() {
   return <span className="tabular-nums text-fg">{tc}</span>;
 }
 
+/**
+ * First screen = who + what + the reel. Everything a recruiter needs before scrolling:
+ * name, role, one-line pitch, skills, availability, contact and the playable showreel.
+ */
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
   const [l1, l2] = profile.headline;
-
-  // Kinetic scroll-out: the two headline lines slide apart, the reel window drifts up.
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(".h-l1", { xPercent: -8, ease: "none", scrollTrigger: st });
-      gsap.to(".h-l2", { xPercent: 6, ease: "none", scrollTrigger: st });
-      gsap.to(".h-window", { yPercent: -18, ease: "none", scrollTrigger: st });
-      gsap.to(".h-glow", { opacity: 0, ease: "none", scrollTrigger: st });
-    });
-    return () => mm.revert();
-  }, { scope: root });
+  const reelMeta = [showreel.year, showreel.duration, "1920 × 1080"].filter(Boolean).join(" · ");
 
   return (
-    <section ref={root} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-24" aria-label="Introduction">
-      {/* Ambient layer: editorial column guides + one slow, faint light */}
+    <section id="top" className="relative overflow-hidden pt-24 md:pt-28" aria-label="Introduction">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="gutter absolute inset-0 hidden grid-cols-6 md:grid">
-          {Array.from({ length: 6 }).map((_, i) => <div key={i} className="border-l border-line/50 last:border-r" />)}
-        </div>
-        <div className="h-glow drift absolute -right-[10%] -top-[20%] h-[70vmax] w-[70vmax] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-acid)_9%,transparent),transparent)]" />
+        <div className="drift absolute -right-[15%] -top-[30%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-acid)_8%,transparent),transparent)]" />
       </div>
 
-      {/* Metadata row */}
-      <div className="gutter flex items-start justify-between gap-6">
-        <p className="rise label text-accent" style={{ ["--d" as string]: "0.1s" }}>{profile.roleLabel}</p>
-        <div className="rise label hidden text-right text-mute sm:block" style={{ ["--d" as string]: "0.2s" }}>
-          <p className="flex items-center justify-end gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#ff4d4d]" /> REC <Timecode /></p>
-          <p className="mt-1.5">24 FPS · 1920 × 1080 · {showreel.year}</p>
-        </div>
-      </div>
-
-      {/* Headline + reel window (layered) */}
-      <div className="gutter relative flex flex-1 flex-col justify-center py-10 md:py-6">
-        <h1 className="relative z-10 font-display font-bold leading-[0.9] tracking-[-0.055em]">
-          <span className="sr-only">{profile.headline.join(" ")}</span>
-          <span aria-hidden className="h-l1 line text-[clamp(3.1rem,9.4vw,10.5rem)]"><Chars text={l1} /></span>
-          <span aria-hidden className="h-l2 line text-[clamp(3.1rem,9.4vw,10.5rem)] md:pl-[7vw]">
-            <Chars text={l2.replace(/\.$/, "")} start={l1.length} />
-            {l2.endsWith(".") && <span className="char text-accent" style={{ ["--i" as string]: l1.length + l2.length }}>.</span>}
-          </span>
-        </h1>
-
-        <a
-          href="#showreel"
-          data-cursor="Watch"
-          className="h-window wipe group relative mt-8 block aspect-video w-full overflow-hidden rounded-lg md:absolute md:right-[clamp(1rem,4vw,3.5rem)] md:top-1/2 md:mt-0 md:w-[30vw] md:max-w-[520px] md:-translate-y-[62%]"
-          style={{ ["--d" as string]: "0.55s" }}
-          aria-label="Watch the showreel"
-        >
-          <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-105">
-            <MediaFrame media={showreel.media} playing sizes="(min-width: 768px) 30vw, 100vw" priority />
-          </div>
-          <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
-          <span className="label absolute left-3 top-3 flex items-center gap-2 text-white/85">
-            <span className="h-1.5 w-1.5 rounded-full bg-acid" /> Showreel {showreel.year}
-          </span>
-          <span className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-            <span className="label text-white/80">{showreel.duration || "1920 × 1080"}</span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-acid text-on-acid transition-transform duration-500 group-hover:scale-110">
-              <Play className="size-4 translate-x-px" fill="currentColor" />
+      <div className="gutter grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Who + what */}
+        <div className="lg:col-span-5">
+          <p className="rise label text-accent" style={{ ["--d" as string]: "0.05s" }}>{profile.roleLabel}</p>
+          <h1 className="mt-5 font-display font-bold leading-[0.92] tracking-[-0.05em]">
+            <span className="sr-only">{profile.headline.join(" ")}</span>
+            <span aria-hidden className="line text-[clamp(2.9rem,5.6vw,5.75rem)]"><Chars text={l1} /></span>
+            <span aria-hidden className="line text-[clamp(2.9rem,5.6vw,5.75rem)]">
+              <Chars text={l2.replace(/\.$/, "")} start={l1.length} />
+              {l2.endsWith(".") && <span className="char text-accent" style={{ ["--i" as string]: l1.length + l2.length }}>.</span>}
             </span>
-          </span>
-        </a>
-      </div>
+          </h1>
 
-      {/* Name, intro, CTAs */}
-      <div className="gutter relative pb-8">
-        <div className="wipe mb-8 h-px bg-line" style={{ ["--d" as string]: "0.5s" }} />
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="rise lg:col-span-5" style={{ ["--d" as string]: "0.6s" }}>
-            <p className="font-display text-xl font-bold uppercase tracking-[0.18em]">{profile.name}</p>
-            <p className="mt-3 max-w-md leading-relaxed text-mute">{profile.intro}</p>
+          <div className="rise mt-7" style={{ ["--d" as string]: "0.45s" }}>
+            <p className="font-display text-lg font-bold uppercase tracking-[0.16em]">{profile.name}</p>
+            <p className="mt-2 max-w-md leading-relaxed text-mute">{profile.intro}</p>
           </div>
-          <div className="rise flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-3" style={{ ["--d" as string]: "0.7s" }}>
+
+          {/* Skills (and tools, once added) as one compact line of tags */}
+          <ul className="rise mt-6 flex flex-wrap gap-1.5" style={{ ["--d" as string]: "0.55s" }} aria-label="Skills">
+            {[...services.map((s) => s.title), ...tools.map((t) => t.name)].map((t) => (
+              <li key={t} className="rounded-full border border-line px-3 py-1.5 text-xs text-fg/85">{t}</li>
+            ))}
+          </ul>
+
+          <div className="rise mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "0.65s" }}>
+            <Button href="#short-form">Explore work</Button>
+            <Button href="#contact" variant="ghost">Contact</Button>
+          </div>
+
+          <div className="rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ ["--d" as string]: "0.75s" }}>
             {profile.available && (
               <span className="label inline-flex items-center gap-2 text-fg">
                 <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}
@@ -134,18 +98,24 @@ export function Hero() {
               ))}
             </span>
           </div>
-          <div className="rise flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end" style={{ ["--d" as string]: "0.8s" }}>
-            <Button href="#showreel" icon={<Play className="size-3.5" fill="currentColor" />}>Watch showreel</Button>
-            <Button href="#short-form" variant="ghost">Explore work</Button>
-            <Button href="#contact" variant="ghost">Contact</Button>
+        </div>
+
+        {/* The reel */}
+        <div id="showreel" className="lg:col-span-7">
+          <div className="rise mb-3 flex items-center justify-between gap-4" style={{ ["--d" as string]: "0.3s" }}>
+            <p className="label flex items-center gap-2 text-fg"><span className="h-1.5 w-1.5 rounded-full bg-[#ff4d4d]" /> Showreel</p>
+            <p className="label hidden text-mute sm:block">REC <Timecode /> · {reelMeta}</p>
+            <p className="label text-mute sm:hidden">{reelMeta}</p>
+          </div>
+          <div className="wipe overflow-hidden rounded-xl" style={{ ["--d" as string]: "0.35s" }}>
+            <VideoPlayer
+              media={showreel.media}
+              title={`${showreel.title} ${showreel.year ?? ""}`.trim()}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              placeholderNote="Showreel coming soon · 1920 × 1080"
+            />
           </div>
         </div>
-        <a href="#showreel" className="rise label mt-8 inline-flex items-center gap-3 text-mute hover:text-fg" style={{ ["--d" as string]: "1s" }}>
-          <span className="relative block h-9 w-px overflow-hidden bg-line">
-            <span className="absolute inset-x-0 top-0 h-1/3 bg-accent [animation:scroll-cue_2.2s_var(--ease-quart)_infinite]" />
-          </span>
-          Scroll <ArrowDown className="size-3.5" />
-        </a>
       </div>
     </section>
   );

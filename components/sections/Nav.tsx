@@ -8,9 +8,9 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { useLenis } from "@/components/providers/SmoothScroll";
 
 const links = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "process", label: "Process" },
+  { id: "showreel", label: "Reel" },
+  { id: "short-form-section", label: "Short form" },
+  { id: "long-form-section", label: "Long form" },
   { id: "contact", label: "Contact" },
 ];
 
