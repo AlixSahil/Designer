@@ -20,9 +20,7 @@ export function Contact() {
   const quote = testimonials[0];
 
   return (
-    <footer id="contact" className="dark-card relative isolate mx-3 mb-3 mt-20 overflow-hidden rounded-[28px] border border-line bg-ink text-fg md:mx-6 md:mb-6 md:mt-28" aria-labelledby="contact-title">
-      {/* Soft violet glow in the corner */}
-      <div aria-hidden className="pointer-events-none absolute -right-[10%] -top-[40%] -z-10 h-[90%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgba(124,92,255,0.55),transparent)] blur-2xl" />
+    <footer id="contact" className="mt-20 border-t border-line md:mt-28" aria-labelledby="contact-title">
       <div className="gutter grid gap-10 py-14 md:grid-cols-12 md:items-end md:py-20">
         <div className="md:col-span-7">
           <div data-reveal><Pill>Contact</Pill></div>

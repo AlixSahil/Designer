@@ -24,9 +24,8 @@
 
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
 
-/* Night palette: only when the visitor switches to it (the moon button).
-   .dark-card re-uses it for the dark footer card on the light page. */
-[data-theme="night"], .dark-card {
+/* Night palette: only when the visitor switches to it (the moon button). */
+[data-theme="night"] {
   --color-ink: #0b0b0d;
   --color-ink-2: #141416;
   --color-ink-3: #1c1c1f;

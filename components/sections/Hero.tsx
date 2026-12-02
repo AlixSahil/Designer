@@ -156,7 +156,7 @@ export function Hero() {
 
           <div className="rise mt-7" style={{ ["--d" as string]: "0.45s" }}>
             <div className="flex items-center gap-3.5">
-              <Avatar size={52} />
+              <Avatar size={64} />
               <div>
                 <p className="font-display text-lg font-bold uppercase leading-tight tracking-[0.16em]">{profile.name}</p>
                 <p className="label mt-1 text-mute">{profile.role}</p>
