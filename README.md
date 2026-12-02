@@ -9,18 +9,21 @@ You don't need to know how to code. Almost every change happens in **one file**.
 
 | I want to change… | File |
 | --- | --- |
-| My name, role, intro text, email, location, social links | `content/site.ts` |
-| Add, remove, reorder or replace **videos** | `content/site.ts` |
-| Video files and thumbnail images | put them in `public/media/` |
-| Section headings ("Short Form", "Long Form", "Let's make it move.") and the small text next to them | `app/page.tsx` |
-| Colours (the green accent, background) | `app/globals.css` |
+| Name, headline, intro, email, location, social links | `content/site.ts` → `profile` |
+| Showreel, short-form and long-form **videos** | `content/site.ts` → `showreel`, `shorts`, `longs` |
+| Project details (description, objective, tools, extra frames) | `content/site.ts` → `longs` |
+| About text, process steps, services, tools, testimonials, contact text | `content/site.ts` → `about`, `process`, `services`, `tools`, `testimonials`, `contact` |
+| Scrolling words under the hero | `content/site.ts` → `marquee` |
+| Video files, thumbnails, portrait | put them in `public/media/` |
+| Section headings ("Showreel", "What I do." …) | the matching file in `components/sections/` (see below) |
+| Colours | `app/globals.css` |
 | Fonts | `app/layout.tsx` |
 | Logo (top left) | `components/ui/Logo.tsx` |
-| Browser-tab icon (favicon) and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
+| Browser-tab icon and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
 
-> **Rule of thumb:** open `content/site.ts` first. 90% of updates are there.
+> **Rule of thumb:** open `content/site.ts` first. Almost every update is there.
 
----
+> ⚠️ **Placeholders to replace before sharing the site:** the email, the social links, and all video titles/durations/years. They are examples, not real work.
 
 ## How your changes go live
 
@@ -83,33 +86,31 @@ git push origin main
 
 ## Changing your details (`content/site.ts` → `profile`)
 
-Near the top of the file you'll find this block. Change the text **inside the quotes** only:
-
 ```ts
 export const profile = {
   name: "Hrithik Paswan",
-  firstName: "Hrithik",             // shown on the first line of the big heading
+  firstName: "Hrithik",
+  lastName: "Paswan",
   role: "Motion Designer & Video Editor",
-  tagline: "Turning ideas into motion.",
+  roleLabel: "Motion Designer / Video Editor",      // small green label at the top of the hero
+  headline: ["Turning ideas", "into motion."],      // big hero headline, one line per item
   intro: "I edit and animate short-form and long-form video…",
-  location: "",                     // e.g. "Delhi, India". Leave "" to hide it
-  available: true,                  // false hides the green "Available for work" dot
+  location: "",                                     // e.g. "Delhi, India". Leave "" to hide it
+  available: true,                                  // false hides every "Available for work" badge
   availabilityLabel: "Available for work",
-  email: "hello@yourdomain.com",    // ← put your real email here
+  email: "hello@yourdomain.com",                    // ← put your real email here
+  emailSubject: "Project enquiry",                  // pre-filled subject when someone clicks your email
   socials: [
-    { label: "LinkedIn",  href: "https://www.linkedin.com/in/your-profile" },
-    { label: "Instagram", href: "https://www.instagram.com/your-handle" },
-    { label: "Behance",   href: "https://www.behance.net/your-profile" },
-    { label: "YouTube",   href: "https://www.youtube.com/@your-channel" },
-  ],
+    { label: "LinkedIn",  href: "https://www.linkedin.com/in/your-profile", icon: "linkedin" },
+    { label: "Instagram", href: "https://www.instagram.com/your-handle",    icon: "instagram" },
+    { label: "Behance",   href: "https://www.behance.net/your-profile",     icon: "behance" },
+    { label: "YouTube",   href: "https://www.youtube.com/@your-channel",    icon: "youtube" },
+  ] as Social[],
 };
 ```
 
-- **Remove a social link:** delete its whole line, `{ label: … },`.
-- **Add one:** copy a line and change the label and link, e.g. `{ label: "Vimeo", href: "https://vimeo.com/you" },`.
-- The browser tab title and link previews use `name`, `role` and `intro` automatically.
-
----
+- **Remove a social link:** delete its whole line. `icon` must be one of `linkedin`, `instagram`, `behance`, `youtube`.
+- Social links appear in the hero, the mobile menu, the contact section and the footer automatically.
 
 ## Changing videos
 
@@ -215,58 +216,86 @@ export const showreel: Edit = {
     video: { type: "youtube", id: "YOUR_VIDEO_ID" },   // or { type: "file", mp4: "/media/showreel.mp4" }
     poster: "/media/showreel.jpg",                     // optional, 1920×1080 still frame
     preview: { mp4: "/media/showreel-preview.mp4" },   // optional silent loop that plays in the frame
-    art: { variant: "lines", tint: "#C6FF3D", label: "REEL" },
+    art: { variant: "lines", tint: "#D9FF3F", label: "REEL" },
   },
 };
 ```
 
 - In the file, the `video`, `poster` and `preview` lines start with `//`, which switches them off. **Delete the `//`** at the start of a line to switch it on, then put in your own ID or file name.
-- Until a `video` is added, the frame shows "1920 × 1080 · Showreel coming soon".
-- Clicking play loads the reel **inside the frame**, so visitors stay on the page.
-- A `preview` makes the frame feel alive, but keep it short (5–10 s) and small (under ~3 MB). Without one, the poster (or YouTube thumbnail) is shown.
-- The hero's **Watch my work** button scrolls to the showreel.
+- Until a `video` is added, the frame shows "Showreel coming soon · 1920 × 1080".
+- Clicking play loads the reel **inside the frame**. Your own MP4 gets the site's custom controls (play/pause, seek bar, time, mute, fullscreen; keyboard: space, ←/→, M, F). A YouTube reel uses YouTube's player.
+- A `preview` also plays silently in the small reel window in the hero. Keep it short (5–10 s) and small (under ~3 MB).
+- The hero's **Watch showreel** button and the hero reel window both scroll to the showreel.
 
 ---
 
-## Changing section headings (`app/page.tsx`)
+## Project details (long form)
 
-Search the file (Ctrl/Cmd + F) for the text you see on the site and change it:
+Clicking a long-form project opens a full-screen project view. It always shows the title, category, year, duration, the video and related projects.
+These optional fields add a case study. **Only fill in what's true; anything left out is simply not shown:**
 
-| On the site | Search for |
+```ts
+{
+  id: "l1", title: "Launch Film", category: "Brand Film", duration: "2:10", year: "2026",
+  client: "Client name",                      // optional
+  description: "What the project is.",       // "Overview"
+  objective: "What it needed to achieve.",   // "Creative objective"
+  contribution: "What you did on it.",       // "My contribution"
+  approach: "How you edited / animated it.", // "Editing & motion approach"
+  tools: ["Premiere Pro", "After Effects"],
+  frames: ["/media/launch-01.jpg", "/media/launch-02.jpg"],   // extra stills (16:9)
+  media: { video: { type: "youtube", id: "…" }, art: { variant: "frame", tint: "#FF8A8A" } },
+},
+```
+
+---
+
+## About, process, capabilities, tools, testimonials, contact
+
+All in `content/site.ts`:
+
+- **`about`**: heading, `lead` (big first paragraph), `paragraphs`, `details` (the small label/value list), and `portrait` (e.g. `"/media/portrait.jpg"`; leave `""` to show the typographic monogram card instead). The text is written from your own intro line, so rewrite it in your voice.
+- **`process`**: the five timeline steps (title + one line each).
+- **`services`**: the "What I do." list. Keep only what you actually offer; more options are commented out underneath.
+- **`tools`**: **hidden until you add tools.** Uncomment the lines for the software you really use.
+- **`testimonials`**: **hidden while empty.** Only add genuine quotes: `{ quote: "…", name: "…", company: "…", project: "…" }`.
+- **`contact`**: the "Let's make it move." heading, the line under it, and the footer tagline.
+- **`marquee`**: the words in the scrolling strip under the hero.
+
+---
+
+## Changing section headings
+
+Most headings are set where each section is built. Open the file and search for the text:
+
+| Heading on the site | File |
 | --- | --- |
-| Showreel | `title="Showreel"` |
-| Short Form | `title="Short Form"` |
-| 5 vertical edits · Reels / Shorts / TikTok | `vertical edits` |
-| Long Form | `title="Long Form"` |
-| 4 films · Brand / Promo / Documentary | `films ·` |
-| Let's make it move. | `make it` |
-| Watch my work / Contact buttons | `Watch my work` |
-
-The numbers ("5 vertical edits", "4 films") update by themselves when you add or remove videos.
-
----
+| Showreel | `components/sections/Showreel.tsx` |
+| Short Form | `components/sections/ShortForm.tsx` |
+| Long Form | `components/sections/LongForm.tsx` |
+| How a frame comes to life. | `components/sections/Process.tsx` |
+| What I do. | `components/sections/Capabilities.tsx` |
+| Behind every frame… / Let's make it move. | `content/site.ts` (`about.heading`, `contact.heading`) |
+| Nav links (Work / About / Process / Contact) | `components/sections/Nav.tsx` |
 
 ## Changing colours (`app/globals.css`)
 
 At the top of the file:
 
 ```css
---color-ink: #090909;    /* page background */
---color-ink-2: #111111;  /* card background */
---color-fg: #f5f5f5;     /* main text */
---color-mute: #929292;   /* grey text */
---color-acid: #c6ff3d;   /* green accent */
+--color-ink: #0b0b0d;     /* page background */
+--color-ink-2: #141416;   /* secondary background */
+--color-fg: #f4f1ea;      /* warm white text */
+--color-mute: #96969a;    /* secondary text */
+--color-acid: #d9ff3f;    /* accent fill (buttons, dots) */
+--color-accent: #d9ff3f;  /* accent text */
 ```
 
-Those are the **night** colours. The **day** colours are a little further down in the same file, under `[data-theme="day"]` (and repeated under `prefers-color-scheme: light`, which applies when a visitor hasn't picked a mode). Change both copies the same way.
-`--color-accent` is the green used for text; it's darker in day mode so it stays readable on the light background.
+The **day** colours are just below, under `[data-theme="day"]`. `--color-accent` is darker there so green text stays readable on the light background.
 
 ### Day / night mode
 
-The sun/moon button in the top bar switches modes. On a first visit the site follows the visitor's device setting; after they click, their choice is remembered in their browser.
-The toggle button lives in `components/ui/ThemeToggle.tsx`.
-
----
+The site opens in **night (dark) mode**. The sun/moon button in the top bar switches to day mode, and the visitor's choice is remembered in their browser.
 
 ## Avoiding mistakes
 
@@ -297,12 +326,14 @@ The site won't build if the file's punctuation breaks. Check:
 ## Project structure (for reference)
 
 ```
-content/site.ts      ← your content (edit this)
-public/media/        ← your video files and images
-app/page.tsx         ← page layout and section headings
-app/globals.css      ← colours and styles
-app/layout.tsx       ← fonts and page title
-app/icon1.svg        ← favicon (plus icon2.png and apple-icon.png as image versions)
-components/ui/       ← video card, player and placeholder visuals
-netlify.toml         ← Netlify build settings (no need to touch)
+content/site.ts             ← your content (edit this)
+public/media/               ← your video files, thumbnails and portrait
+app/page.tsx                ← order of the sections
+app/layout.tsx              ← fonts, page title, theme start-up
+app/globals.css             ← colours, animations
+components/sections/        ← one file per section (Nav, Hero, Showreel, ShortForm, LongForm, About, Process, Capabilities, Contact, Footer, Marquee)
+components/ui/VideoPlayer   ← the video player with custom controls
+components/ui/Viewer        ← full-screen short-form viewer and project view
+components/providers/       ← smooth scrolling and custom cursor
+netlify.toml                ← Netlify build settings (no need to touch)
 ```

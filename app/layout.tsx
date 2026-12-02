@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Inter } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 
-const syne = Syne({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-syne", display: "swap" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
@@ -15,23 +15,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#090909" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f0" },
-  ],
+  themeColor: "#0b0b0d",
   colorScheme: "dark light",
 };
 
-/** Runs before paint: applies the saved choice, otherwise the device setting. */
-const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia('(prefers-color-scheme: light)'),s=localStorage.getItem('theme');function a(){var t=localStorage.getItem('theme');d.dataset.theme=t||(m.matches?'day':'night')}a();m.addEventListener('change',function(){if(!localStorage.getItem('theme'))a()})}catch(e){}})()`;
+/** Runs before paint: dark-first; applies the saved day/night choice. Marks the page as JS-enabled for reveals. */
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');d.dataset.theme=localStorage.getItem('theme')||'night'}catch(e){document.documentElement.classList.add('js')}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${grotesk.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <div className="grain" aria-hidden />
+      </body>
     </html>
   );
 }

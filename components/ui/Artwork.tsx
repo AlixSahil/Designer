@@ -46,8 +46,8 @@ export function Artwork({ variant, tint, label, playing = true, className = "" }
           x="200"
           y="214"
           textAnchor="middle"
-          fontFamily="var(--font-syne)"
-          fontWeight="800"
+          fontFamily="var(--font-grotesk)"
+          fontWeight="700"
           fontSize="64"
           fill="#f5f5f5"
           opacity="0.08"
@@ -154,8 +154,8 @@ function Variant({ variant, tint, id }: { variant: ArtVariant; tint: string; id:
             <rect x="60" y="196" width="280" height="2" fill={`url(#l${id})`} style={{ ...box, animation: "art-sweep 3.2s ease-in-out infinite" }} />
           </g>
           <circle cx="82" cy="132" r="4" fill="#ff4d4d" style={{ animation: "art-blink 1.4s steps(2) infinite" }} />
-          <text x="94" y="136" fontFamily="var(--font-jetbrains)" fontSize="10" fill="#f5f5f5" opacity="0.6">REC</text>
-          <text x="318" y="282" textAnchor="end" fontFamily="var(--font-jetbrains)" fontSize="10" fill="#f5f5f5" opacity="0.5">2.39:1</text>
+          <text x="94" y="136" fontFamily="var(--font-grotesk)" fontSize="10" fill="#f5f5f5" opacity="0.6">REC</text>
+          <text x="318" y="282" textAnchor="end" fontFamily="var(--font-grotesk)" fontSize="10" fill="#f5f5f5" opacity="0.5">2.39:1</text>
         </g>
       );
     case "stack":
@@ -180,7 +180,7 @@ function Variant({ variant, tint, id }: { variant: ArtVariant; tint: string; id:
       );
     case "type":
       return (
-        <g fontFamily="var(--font-syne)" fontWeight="800" fill="none" stroke={tint}>
+        <g fontFamily="var(--font-grotesk)" fontWeight="700" fill="none" stroke={tint}>
           {["MOVE", "MOVE", "MOVE", "MOVE", "MOVE"].map((w, i) => (
             <text
               key={i}
