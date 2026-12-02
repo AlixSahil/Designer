@@ -17,10 +17,10 @@ export function Contact() {
   const quote = testimonials[0];
 
   return (
-    <footer id="contact" className="mt-24 border-t border-line md:mt-36" aria-labelledby="contact-title">
+    <footer id="contact" className="mt-20 border-t border-line md:mt-28" aria-labelledby="contact-title">
       <div className="gutter grid gap-10 py-14 md:grid-cols-12 md:items-end md:py-20">
         <div className="md:col-span-7">
-          <div data-reveal className="flex gap-3"><span className="label text-accent">(03)</span><span className="label text-mute">Contact</span></div>
+          <div data-reveal className="flex gap-3"><span className="label text-accent">(04)</span><span className="label text-mute">Contact</span></div>
           <h2 id="contact-title" data-words className="mt-4 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.055em]">
             <Words text={contact.heading} />
           </h2>

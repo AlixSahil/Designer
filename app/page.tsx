@@ -3,11 +3,13 @@ import { Hero } from "@/components/sections/Hero";
 import { ShortForm } from "@/components/sections/ShortForm";
 import { LongForm } from "@/components/sections/LongForm";
 import { Contact } from "@/components/sections/Contact";
+import { ToolsMarquee } from "@/components/sections/ToolsMarquee";
+import { Story } from "@/components/sections/Story";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Cursor } from "@/components/providers/Cursor";
 import { ViewerProvider } from "@/components/ui/Viewer";
 
-/** Compact on purpose: intro + reel → short form → long form → contact. */
+/** Compact on purpose: intro + reel → tools banner → short form → long form → story & capabilities → contact. */
 export default function Home() {
   return (
     <SmoothScroll>
@@ -15,8 +17,10 @@ export default function Home() {
         <Nav />
         <main>
           <Hero />
+          <ToolsMarquee />
           <ShortForm />
           <LongForm />
+          <Story />
         </main>
         <Contact />
         <Cursor />

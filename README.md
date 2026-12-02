@@ -12,7 +12,7 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Name, headline, intro, email, location, social links | `content/site.ts` → `profile` |
 | Showreel, short-form and long-form **videos** | `content/site.ts` → `showreel`, `shorts`, `longs` |
 | Project details (description, objective, tools, extra frames) | `content/site.ts` → `longs` |
-| Skill tags, tools, testimonial, contact text | `content/site.ts` → `services`, `tools`, `testimonials`, `contact` |
+| Tools banner, short story, capabilities, testimonial, contact text | `content/site.ts` → `tools`, `story`, `capabilities`, `testimonials`, `contact` |
 | Video files and thumbnails | put them in `public/media/` |
 | Section headings ("Short Form", "Long Form") | the matching file in `components/sections/` (see below) |
 | Colours | `app/globals.css` |
@@ -248,17 +248,17 @@ These optional fields add a case study. **Only fill in what's true; anything lef
 
 ---
 
-## Skills, tools, testimonial, contact text
+## Tools banner, story, capabilities, testimonial, contact text
 
 All in `content/site.ts`:
 
-- **`services`**: your skills, shown as small tags in the hero. Keep only what you actually offer (more options are commented out underneath).
-- **`tools`**: **hidden until you add tools.** Uncomment the software you really use; it appears as tags after your skills.
+- **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, short, bg, fg }`: `short` is the 2-letter tile and `bg`/`fg` its colours. After Effects, Premiere Pro, Photoshop and Illustrator are on; more are commented out (uncomment to add). **Keep only software you really use.** Delete every line to hide the banner.
+- **`story`**: the short "About" text (`heading` + 2–3 sentences). Rewrite it in your own voice.
+- **`capabilities`**: the "My capabilities" pills. Each is `{ title, icon }`, with `icon` one of `sparkle`, `burst`, `star`, `play`, `heart`, `bolt`.
 - **`testimonials`**: **hidden while empty.** Add a genuine quote (`{ quote: "…", name: "…", company: "…" }`) and the first one appears in the contact area.
 - **`contact`**: the "Let's make it move." heading, the line under it, and the footer tagline.
 
 ---
-
 ## Changing section headings
 
 | Heading on the site | File |
@@ -267,7 +267,8 @@ All in `content/site.ts`:
 | Short Form | `components/sections/ShortForm.tsx` |
 | Long Form | `components/sections/LongForm.tsx` |
 | Let's make it move. | `content/site.ts` → `contact.heading` |
-| Nav links (Reel / Short form / Long form / Contact) | `components/sections/Nav.tsx` |
+| My capabilities | `components/sections/Story.tsx` |
+| Nav links (Reel / Short form / Long form / About / Contact) | `components/sections/Nav.tsx` |
 
 ## Changing colours (`app/globals.css`)
 
@@ -322,7 +323,7 @@ public/media/               ← your video files, thumbnails and portrait
 app/page.tsx                ← order of the sections
 app/layout.tsx              ← fonts, page title, theme start-up
 app/globals.css             ← colours, animations
-components/sections/        ← Nav, Hero (intro + showreel), ShortForm, LongForm, Contact (contact + footer)
+components/sections/        ← Nav, Hero (intro + showreel), ToolsMarquee, ShortForm, LongForm, Story (about + capabilities), Contact (contact + footer)
 components/ui/VideoPlayer   ← the video player with custom controls
 components/ui/Viewer        ← full-screen short-form viewer and project view
 components/providers/       ← smooth scrolling and custom cursor

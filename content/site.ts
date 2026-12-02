@@ -113,29 +113,48 @@ export const longs: Edit[] = [
   { id: "l4", title: "Season Promo", category: "Promo", duration: "1:30", year: "2024", media: { art: { variant: "type", tint: "#F4F1EA", label: "SP" } } },
 ];
 
-/* ──────────────────────────────── SKILLS ───────────────────────────────── */
-/** Shown as small tags in the hero. Keep only what you actually offer; more options are commented out below. */
-export const services: { title: string; description: string }[] = [
-  { title: "Motion Design", description: "Animated graphics, titles and transitions that give a video its energy." },
-  { title: "Video Editing", description: "Story-first cuts with pacing, rhythm and sound that keep people watching." },
-  { title: "Short-form Content", description: "Vertical edits for Reels, Shorts and TikTok, built around the first second." },
-  { title: "Long-form Editing", description: "Brand films, promos and documentary edits with a clear story arc." },
-  { title: "Visual Storytelling", description: "Shaping footage, type and sound into one clear message." },
-  // { title: "Kinetic Typography", description: "…" },
-  // { title: "Product Animation", description: "…" },
-  // { title: "Promotional Videos", description: "…" },
+/* ───────────────────────────── STORY (about) ───────────────────────────── */
+/** A short "about" next to your capabilities. Keep it to 2–3 sentences, in your own voice. */
+export const story = {
+  heading: "Behind every frame, there's a story.",
+  text:
+    "I'm Hrithik, a motion designer and video editor. I build every video like a story: a hook that earns the next second, a rhythm that carries you through, and an ending that lands. Timing, transitions and sound are where I sweat the details, and every project pushes my craft a little further.",
+};
+
+/* ───────────────────────────── CAPABILITIES ────────────────────────────── */
+/**
+ * The pill list under "My capabilities". Keep only what you actually offer.
+ * icon: "sparkle" | "burst" | "star" | "play" | "heart" | "bolt"
+ */
+export type CapIconName = "sparkle" | "burst" | "star" | "play" | "heart" | "bolt";
+export const capabilities: { title: string; icon: CapIconName }[] = [
+  { title: "Motion Design", icon: "sparkle" },
+  { title: "Video Editing", icon: "burst" },
+  { title: "Short-form Content", icon: "star" },
+  { title: "Long-form Editing", icon: "play" },
+  { title: "Visual Storytelling", icon: "heart" },
+  // { title: "Kinetic Typography", icon: "bolt" },
+  // { title: "Product Animation", icon: "sparkle" },
+  // { title: "Graphic Design", icon: "star" },
 ];
 
-/* ──────────────────────────────── TOOLBOX ──────────────────────────────── */
-/** Hidden until you list the tools you actually use: uncomment them. They appear as tags after the skills. */
-export const tools: { name: string; short: string; color: string }[] = [
-  // { name: "After Effects", short: "Ae", color: "#9999FF" },
-  // { name: "Premiere Pro", short: "Pr", color: "#9999FF" },
-  // { name: "Photoshop", short: "Ps", color: "#31A8FF" },
-  // { name: "Illustrator", short: "Ai", color: "#FF9A00" },
-  // { name: "Blender", short: "Bl", color: "#F5792A" },
-  // { name: "Cinema 4D", short: "C4", color: "#5B8CFF" },
-  // { name: "DaVinci Resolve", short: "Dv", color: "#E9E9E9" },
+/* ──────────────────────────── TOOLS (moving banner) ────────────────────── */
+/**
+ * The software shown in the moving banner under the first screen.
+ * Keep only what you actually use; uncomment more below. Delete every line to hide the banner.
+ * `short` is the 2-letter tile, `bg`/`fg` are the tile colours.
+ */
+export const tools: { name: string; short: string; bg: string; fg: string }[] = [
+  { name: "After Effects", short: "Ae", bg: "#00005B", fg: "#9999FF" },
+  { name: "Premiere Pro", short: "Pr", bg: "#00005B", fg: "#9999FF" },
+  { name: "Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
+  { name: "Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
+  // { name: "Media Encoder", short: "Me", bg: "#00005B", fg: "#9999FF" },
+  // { name: "Audition", short: "Au", bg: "#00005B", fg: "#9999FF" },
+  // { name: "Blender", short: "Bl", bg: "#1F1A14", fg: "#F5792A" },
+  // { name: "Cinema 4D", short: "C4", bg: "#0B1A33", fg: "#5B8CFF" },
+  // { name: "DaVinci Resolve", short: "Dv", bg: "#1A1A1A", fg: "#E9E9E9" },
+  // { name: "Figma", short: "Fg", bg: "#1E1E1E", fg: "#A259FF" },
 ];
 
 /* ───────────────────────────── TESTIMONIALS ────────────────────────────── */

@@ -11,6 +11,7 @@ const links = [
   { id: "showreel", label: "Reel" },
   { id: "short-form-section", label: "Short form" },
   { id: "long-form-section", label: "Long form" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 

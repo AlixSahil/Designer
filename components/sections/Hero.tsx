@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { profile, services, showreel, tools } from "@/content/site";
+import { profile, showreel } from "@/content/site";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -71,14 +71,8 @@ export function Hero() {
             <p className="mt-2 max-w-md leading-relaxed text-mute">{profile.intro}</p>
           </div>
 
-          {/* Skills (and tools, once added) as one compact line of tags */}
-          <ul className="rise mt-6 flex flex-wrap gap-1.5" style={{ ["--d" as string]: "0.55s" }} aria-label="Skills">
-            {[...services.map((s) => s.title), ...tools.map((t) => t.name)].map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1.5 text-xs text-fg/85">{t}</li>
-            ))}
-          </ul>
 
-          <div className="rise mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "0.65s" }}>
+          <div className="rise mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "0.55s" }}>
             <Button href="#short-form">Explore work</Button>
             <Button href="#contact" variant="ghost">Contact</Button>
           </div>
