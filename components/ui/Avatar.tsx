@@ -12,7 +12,7 @@ export function Avatar({ size = 56, className = "" }: { size?: number; className
       {profile.photo ? (
         <Image src={profile.photo} alt={`Photo of ${profile.name}`} fill sizes={`${size}px`} className="object-cover" priority />
       ) : (
-        <Logo size={size * 0.6} className="text-fg" />
+        <Logo size={size} />
       )}
     </span>
   );

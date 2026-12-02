@@ -18,14 +18,14 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Section headings ("Short Form", "Long Form") | the matching file in `components/sections/` (see below) |
 | Colours | `app/globals.css` |
 | Fonts | `app/layout.tsx` |
-| Logo (top left) | `components/ui/Logo.tsx` |
+| Logo (top left, and the avatar until you add a photo) | replace `public/media/logo.png` (square PNG, transparent background) |
 | Background doodles (stickers, sparkles, pen tool…) | positions in `components/sections/Hero.tsx`; drawings in `components/ui/Doodles.tsx` |
 | Tools banner speed | `SPEED` in `components/sections/ToolsMarquee.tsx` (pixels per second) |
 | Browser-tab icon and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
 
 > **Rule of thumb:** open `content/site.ts` first. Almost every update is there.
 
-> ⚠️ **Placeholders to replace before sharing the site:** the social links and all video titles/durations/years. They are examples, not real work.
+> ⚠️ **Placeholders to replace before sharing the site:** all video titles/durations/years. They are examples, not real work. Add your real videos in `content/site.ts`.
 
 ## How your changes go live
 
@@ -112,7 +112,7 @@ export const profile = {
 ```
 
 - **Your photo:** put a square photo in `public/media/` (e.g. `hrithik.jpg`) and set `photo: "/media/hrithik.jpg"`. Until then the round avatar next to your name shows the HP monogram.
-- **Your CV:** upload your PDF to `public/media/` (e.g. `Hrithik-Paswan-CV.pdf`) and set `resume: "/media/Hrithik-Paswan-CV.pdf"`. The **Download CV** buttons (hero + contact) appear automatically once this is set.
+- **Your CV:** it lives at `public/media/Hrithik-Paswan-Resume.pdf`. To update it, upload a new PDF with the **same name** (it replaces the old one), or upload a different file and change `resume:` to match. Set `resume: ""` to hide the Download CV buttons.
 - **`responseTime`**: the "Replies within 24h" line in the contact area. Set it to `""` to hide it.
 - **Remove a social link:** delete its whole line. `icon` must be one of `linkedin`, `instagram`, `behance`, `youtube`.
 - Social links appear in the hero, the mobile menu, the contact section and the footer automatically.
@@ -292,11 +292,11 @@ At the top of the file:
 --color-mark: #6d4aff;    /* highlighter behind "motion." */
 ```
 
-Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so violet text stays readable on the light background, and `--color-mark` is a soft lavender. To change the accent colour, change `--color-acid`, `--color-accent` and `--color-mark` in **both** blocks (and the play-button colour in `app/icon1.svg`).
+Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so violet text stays readable on the light background, and `--color-mark` is a soft lavender. To change the accent colour, change `--color-acid`, `--color-accent` and `--color-mark` in **both** blocks .
 
 ### Day / night mode
 
-The site opens in the **light (day) theme**. The sun/moon button in the top bar switches to night mode, and the visitor's choice is remembered in their browser.
+The site always opens in the **light (day) theme** for new visitors. The sun/moon button in the top bar switches to night mode, and the visitor's choice is remembered in their browser.
 
 ## Avoiding mistakes
 

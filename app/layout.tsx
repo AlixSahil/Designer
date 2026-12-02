@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 /** Runs before paint: light by default; applies a saved day/night choice. Marks the page as JS-enabled for reveals. */
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');d.dataset.theme=localStorage.getItem('theme')||'day'}catch(e){var d=document.documentElement;d.classList.add('js');d.dataset.theme='day'}})()`;
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');d.dataset.theme=localStorage.getItem('theme-v2')||'day'}catch(e){var d=document.documentElement;d.classList.add('js');d.dataset.theme='day'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

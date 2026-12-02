@@ -11,7 +11,7 @@ export function ThemeToggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "day" ? "night" : "day";
     root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
+    try { localStorage.setItem("theme-v2", next); } catch {}
   };
 
   return (

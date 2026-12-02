@@ -65,7 +65,7 @@ export function Contact() {
               <span className="inline-flex items-center gap-2 text-mute"><Clock className="size-3.5" /> {profile.responseTime}</span>
             )}
           </p>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {profile.socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-full border border-line px-4 py-3 text-sm transition-colors hover:border-acid hover:bg-acid hover:text-on-acid">

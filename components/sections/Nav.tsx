@@ -60,10 +60,10 @@ export function Nav() {
       <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${scrolled && !open ? "border-b border-line bg-ink/70 backdrop-blur-md" : "border-b border-transparent"}`}>
         <nav className="gutter flex h-16 items-center justify-between gap-6" aria-label="Primary">
           <a href="#top" className="group flex items-center gap-2.5" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
-            <Logo size={32} className="text-fg transition-transform duration-500 ease-[var(--ease-expo)] group-hover:-rotate-6" />
+            <Logo size={38} className="transition-transform duration-500 ease-[var(--ease-expo)] group-hover:-rotate-12" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-sm font-bold tracking-tight">{profile.name}</span>
-              <span className="mt-1 text-[0.625rem] uppercase tracking-[0.2em] text-mute">Motion · Edit</span>
+              <span className="mt-1 text-[0.6875rem] tracking-[0.04em] text-mute">motion_by_Hritix</span>
             </span>
           </a>
 

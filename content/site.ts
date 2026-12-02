@@ -71,13 +71,12 @@ export const profile = {
   /** Your photo, e.g. "/media/hrithik.jpg" (square works best). Empty = HP monogram placeholder. */
   photo: "",
   /** Your CV/résumé PDF, e.g. "/media/Hrithik-Paswan-CV.pdf". The "Download CV" buttons appear once this is set. */
-  resume: "",
+  resume: "/media/Hrithik-Paswan-Resume.pdf",
   socials: [
-    // ← PLACEHOLDERS: replace each href with your own profile link. Delete a line to hide it.
-    { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-    { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-    { label: "Behance", href: "https://www.behance.net/", icon: "behance" },
-    { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
+    { label: "Instagram", href: "https://www.instagram.com/motion_by_hritix/", icon: "instagram" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/hrithik-paswan", icon: "linkedin" },
+    { label: "YouTube", href: "https://www.youtube.com/@hrithikpaswan5738", icon: "youtube" },
+    // { label: "Behance", href: "https://www.behance.net/your-profile", icon: "behance" },
   ] as Social[],
 };
 
