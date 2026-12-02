@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 import { longs, shorts, type Edit } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
@@ -132,26 +132,20 @@ function ShortView({ index, go, close }: { index: number; go: (i: number) => voi
   return (
     <div className="flex min-h-full flex-col">
       <TopBar label={`Short form · ${pad(index + 1)} / ${pad(n)}`} close={close} />
-      <div className="gutter grid flex-1 items-center gap-8 pb-10 md:grid-cols-12">
-        <div data-in className="md:col-span-4 md:col-start-2">
-          <p className="label text-accent">{s.category}</p>
-          <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em]">{s.title}</h2>
-          <p className="label mt-4 text-mute">Vertical · 9:16 · {s.duration}</p>
-          {s.description && <p className="mt-6 max-w-sm text-mute">{s.description}</p>}
-          <div className="mt-8 hidden gap-2 md:flex">
-            <NavBtn dir="prev" onClick={prev} />
-            <NavBtn dir="next" onClick={next} />
+      <div className="gutter flex flex-1 flex-col items-center justify-center gap-6 pb-10">
+        <div className="flex items-center justify-center gap-6 md:gap-10">
+          <span className="hidden md:block"><NavBtn dir="prev" onClick={prev} /></span>
+          <div data-in>
+            <VideoPlayer
+              key={s.id}
+              media={s.media}
+              title={s.title}
+              vertical
+              sizes="(min-width: 768px) 30vw, 80vw"
+              className="h-[min(76svh,calc((100vw-2rem)*16/9))] w-auto rounded-2xl"
+            />
           </div>
-        </div>
-        <div data-in className="flex justify-center md:col-span-5 md:col-start-7">
-          <VideoPlayer
-            key={s.id}
-            media={s.media}
-            title={s.title}
-            vertical
-            sizes="(min-width: 768px) 30vw, 80vw"
-            className="h-[min(74svh,calc((100vw-2rem)*16/9))] w-auto rounded-2xl"
-          />
+          <span className="hidden md:block"><NavBtn dir="next" onClick={next} /></span>
         </div>
         <div className="flex justify-center gap-2 md:hidden">
           <NavBtn dir="prev" onClick={prev} />
@@ -180,12 +174,6 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
   const p: Edit = longs[index];
   const n = longs.length;
   const related = longs.map((l, i) => ({ l, i })).filter((x) => x.i !== index).slice(0, 3);
-  const facts = [
-    { label: "Category", value: p.category },
-    { label: "Year", value: p.year },
-    { label: "Duration", value: p.duration },
-    { label: "Client", value: p.client },
-  ].filter((f) => f.value);
   const story = [
     { label: "Overview", value: p.description },
     { label: "Creative objective", value: p.objective },
@@ -197,23 +185,7 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
     <div>
       <TopBar label={`Project ${pad(index + 1)} / ${pad(n)}`} close={close} />
 
-      <header className="gutter pb-10 pt-6 md:pb-14">
-        <div data-in className="flex items-baseline gap-4">
-          <span className="label text-accent">{pad(index + 1)}</span>
-          <span className="label text-mute">{p.category}</span>
-        </div>
-        <h2 data-in className="mt-4 font-display text-[clamp(3rem,10vw,9.5rem)] font-bold leading-[0.88] tracking-[-0.05em]">{p.title}</h2>
-        <dl data-in className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt className="label text-mute">{f.label}</dt>
-              <dd className="mt-2 font-display text-lg font-medium">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <div data-in className="gutter">
+      <div data-in className="gutter pt-2">
         <VideoPlayer key={p.id} media={p.media} title={p.title} sizes="100vw" className="rounded-lg" />
       </div>
 
@@ -259,15 +231,15 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {related.map(({ l, i }) => (
             <li key={l.id}>
-              <button onClick={() => go(i)} data-cursor="View" className="group block w-full text-left">
+              <button onClick={() => go(i)} data-cursor="View" aria-label={`Open ${l.title}`} className="group block w-full text-left">
                 <div className="relative aspect-video overflow-hidden rounded-md bg-ink-2">
                   <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-105">
                     <MediaFrame media={l.media} sizes="(min-width: 768px) 33vw, 100vw" />
                   </div>
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-3">
-                  <span className="font-display text-lg font-bold transition-colors group-hover:text-accent">{l.title}</span>
-                  <span className="label text-mute">{[l.category, l.year].filter(Boolean).join(" · ")}</span>
+                  <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-500 group-hover:border-acid group-hover:bg-acid group-hover:text-on-acid">
+                    <Play className="size-4 translate-x-px" fill="currentColor" />
+                  </span>
+                  <span className="label absolute bottom-2.5 right-2.5 rounded-full bg-black/45 px-2 py-0.5 text-white/90">{l.duration}</span>
                 </div>
               </button>
             </li>
