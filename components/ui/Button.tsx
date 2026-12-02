@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Magnetic } from "./Magnetic";
 
 /** Magnetic pill link with a rolling label on hover. */
-export function Button({ href, children, variant = "solid", icon, cursor, external }: {
-  href: string; children: ReactNode; variant?: "solid" | "ghost"; icon?: ReactNode; cursor?: string; external?: boolean;
+export function Button({ href, children, variant = "solid", icon, cursor, external, download }: {
+  href: string; children: ReactNode; variant?: "solid" | "ghost"; icon?: ReactNode; cursor?: string; external?: boolean; download?: boolean;
 }) {
   const styles = variant === "solid"
     ? "bg-acid text-on-acid hover:bg-fg hover:text-ink"
@@ -15,6 +15,7 @@ export function Button({ href, children, variant = "solid", icon, cursor, extern
         href={href}
         data-cursor={cursor}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(download ? { download: "" } : {})}
         className={`group label relative inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-full px-6 transition-colors duration-500 ${styles}`}
       >
         <span className="relative block overflow-hidden">

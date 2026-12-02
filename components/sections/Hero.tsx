@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { Download } from "lucide-react";
+import { Avatar } from "@/components/ui/Avatar";
 import { Clapper, CurlyArrow, MotionLines, PenTool, Sparkle, Sticker } from "@/components/ui/Doodles";
 import { profile, showreel } from "@/content/site";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
@@ -119,7 +121,7 @@ export function Hero() {
         <Doodle depth={0.8} r={-6} className="right-[6%] top-[12%] lg:left-[30%] lg:right-auto lg:top-[16%]" delay={1.25}>
           <Sparkle className="size-7 md:size-9" fill="#B9A8FF" />
         </Doodle>
-        <Doodle depth={1.8} r={-14} className="bottom-[7%] left-[33%] hidden lg:block" delay={1.3}>
+        <Doodle depth={1.8} r={-14} className="bottom-[0%] left-[33%] hidden lg:block" delay={1.3}>
           <PenTool className="size-16 text-fg" />
         </Doodle>
         <Doodle depth={1.2} r={-10} className="bottom-[1%] left-[41%] hidden lg:block" delay={1.35}>
@@ -153,13 +155,20 @@ export function Hero() {
           </h1>
 
           <div className="rise mt-7" style={{ ["--d" as string]: "0.45s" }}>
-            <p className="font-display text-lg font-bold uppercase tracking-[0.16em]">{profile.name}</p>
+            <div className="flex items-center gap-3.5">
+              <Avatar size={52} />
+              <div>
+                <p className="font-display text-lg font-bold uppercase leading-tight tracking-[0.16em]">{profile.name}</p>
+                <p className="label mt-1 text-mute">{profile.role}</p>
+              </div>
+            </div>
             <p className="mt-2 max-w-md leading-relaxed text-mute">{profile.intro}</p>
           </div>
 
 
           <div className="rise mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "0.55s" }}>
             <Button href="#short-form">Explore work</Button>
+            {profile.resume && <Button href={profile.resume} variant="ghost" download icon={<Download className="size-4" />}>Download CV</Button>}
             <Button href="#contact" variant="ghost">Contact</Button>
           </div>
 

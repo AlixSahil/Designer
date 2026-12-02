@@ -12,7 +12,7 @@ import { useViewer } from "@/components/ui/Viewer";
 export function LongForm() {
   return (
     <section id="long-form-section" className="gutter pt-20 md:pt-28" aria-labelledby="long-form">
-      <SectionHead id="long-form" index="(02)" label="Landscape · 16:9" title="Long Form" doodle={<span className="absolute left-0 top-[calc(100%+0.15rem)] block w-[min(13rem,60vw)]"><Squiggle className="h-3 w-full text-accent" /></span>} />
+      <SectionHead id="long-form" label="Long form · 16:9" title="Long **form**" doodle={<span className="absolute left-0 top-[calc(100%+0.15rem)] block w-[min(13rem,60vw)]"><Squiggle className="h-3 w-full text-accent" /></span>} />
       <div className="mt-8 grid gap-x-6 gap-y-10 md:mt-10 md:grid-cols-2">
         {longs.map((p, i) => (
           <div key={p.id}>

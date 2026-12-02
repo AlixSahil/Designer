@@ -144,3 +144,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   background-size: 26px 26px;
 }
 @media (prefers-reduced-motion: reduce) { .bob, .pop-in { animation: none !important; } }
+
+/* Skill bars: fill to --w when the list scrolls into view */
+.bar-fill { width: var(--w); }
+.js [data-bars] .bar-fill { width: 0; transition: width 1.4s var(--ease-expo); transition-delay: var(--d, 0s); }
+.js [data-bars].is-in .bar-fill { width: var(--w); }
+@media (prefers-reduced-motion: reduce) { .js [data-bars] .bar-fill { width: var(--w); transition: none; } }

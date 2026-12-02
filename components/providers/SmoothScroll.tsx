@@ -43,7 +43,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       }),
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    document.querySelectorAll("[data-reveal],[data-mask],[data-words]").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-reveal],[data-mask],[data-words],[data-bars]").forEach((el) => io.observe(el));
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest?.("a[href^='#']");

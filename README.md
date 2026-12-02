@@ -12,7 +12,8 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Name, headline, intro, email, location, social links | `content/site.ts` → `profile` |
 | Showreel, short-form and long-form **videos** | `content/site.ts` → `showreel`, `shorts`, `longs` |
 | Project details (description, objective, tools, extra frames) | `content/site.ts` → `longs` |
-| Tools banner, short story, capabilities, testimonial, contact text | `content/site.ts` → `tools`, `story`, `capabilities`, `testimonials`, `contact` |
+| Tools banner, short story, skill bars, capabilities, testimonial, contact text | `content/site.ts` → `tools`, `story`, `skills`, `capabilities`, `testimonials`, `contact` |
+| Photo, CV download, "Replies within 24h" | `content/site.ts` → `profile.photo`, `profile.resume`, `profile.responseTime` |
 | Video files and thumbnails | put them in `public/media/` |
 | Section headings ("Short Form", "Long Form") | the matching file in `components/sections/` (see below) |
 | Colours | `app/globals.css` |
@@ -24,7 +25,7 @@ You don't need to know how to code. Almost every change happens in **one file**.
 
 > **Rule of thumb:** open `content/site.ts` first. Almost every update is there.
 
-> ⚠️ **Placeholders to replace before sharing the site:** the email, the social links, and all video titles/durations/years. They are examples, not real work.
+> ⚠️ **Placeholders to replace before sharing the site:** the social links and all video titles/durations/years. They are examples, not real work.
 
 ## How your changes go live
 
@@ -110,6 +111,9 @@ export const profile = {
 };
 ```
 
+- **Your photo:** put a square photo in `public/media/` (e.g. `hrithik.jpg`) and set `photo: "/media/hrithik.jpg"`. Until then the round avatar next to your name shows the HP monogram.
+- **Your CV:** upload your PDF to `public/media/` (e.g. `Hrithik-Paswan-CV.pdf`) and set `resume: "/media/Hrithik-Paswan-CV.pdf"`. The **Download CV** buttons (hero + contact) appear automatically once this is set.
+- **`responseTime`**: the "Replies within 24h" line in the contact area. Set it to `""` to hide it.
 - **Remove a social link:** delete its whole line. `icon` must be one of `linkedin`, `instagram`, `behance`, `youtube`.
 - Social links appear in the hero, the mobile menu, the contact section and the footer automatically.
 
@@ -250,12 +254,14 @@ These optional fields add a case study. **Only fill in what's true; anything lef
 
 ---
 
-## Tools banner, story, capabilities, testimonial, contact text
+## Tools banner, story, skill bars, capabilities, testimonial, contact text
 
 All in `content/site.ts`:
 
 - **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, short, bg, fg }`: `short` is the 2-letter tile and `bg`/`fg` its colours. It lists Photoshop, Illustrator, Premiere Pro, After Effects, Claude, Gemini, Kling AI, Seedance and Higgsfield. Add a line to add a tool, delete a line to remove one, or delete every line to hide the banner.
 - **`story`**: the short "About" text (`heading` + 2–3 sentences). Rewrite it in your own voice.
+- **`skills`**: the proficiency bars under the About text. Each is `{ name, level, fill }`: `level` is 0–100 and `fill` is the bar colour.
+- **Bold words in headings:** in `story.heading` and `contact.heading`, wrap words in double stars to make them bold, e.g. `"Let's make it **move.**"`; the other words are set light. Section titles work the same way (`title="Short **form**"` in `components/sections/ShortForm.tsx`).
 - **`capabilities`**: the "My capabilities" pills. Each is `{ title, icon }`, with `icon` one of `sparkle`, `burst`, `star`, `play`, `heart`, `bolt`.
 - **`testimonials`**: **hidden while empty.** Add a genuine quote (`{ quote: "…", name: "…", company: "…" }`) and the first one appears in the contact area.
 - **`contact`**: the "Let's make it move." heading, the line under it, and the footer tagline.

@@ -13,7 +13,7 @@ export function ShortForm() {
   return (
     <section id="short-form-section" className="pt-20 md:pt-28" aria-labelledby="short-form">
       <div className="gutter">
-        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" doodle={<span className="bob absolute left-[calc(100%+0.5rem)] top-[-0.25rem] block w-max" style={{ ["--r" as string]: "8deg" }}><Sparkle className="size-9 text-fg" /></span>} />
+        <SectionHead id="short-form" label="Short form · 9:16" title="Short **form**" doodle={<span className="bob absolute left-[calc(100%+0.5rem)] top-[-0.25rem] block w-max" style={{ ["--r" as string]: "8deg" }}><Sparkle className="size-9 text-fg" /></span>} />
       </div>
       <div className="gutter mt-10 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:pb-0" data-lenis-prevent-touch>
         {shorts.map((s, i) => (

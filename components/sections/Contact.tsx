@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Clock, Download } from "lucide-react";
 import { contact, profile, testimonials } from "@/content/site";
 import { Words } from "@/components/ui/Words";
+import { Pill } from "@/components/ui/Pill";
+import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { PaperPlane, Sparkle } from "@/components/ui/Doodles";
@@ -21,7 +23,7 @@ export function Contact() {
     <footer id="contact" className="mt-20 border-t border-line md:mt-28" aria-labelledby="contact-title">
       <div className="gutter grid gap-10 py-14 md:grid-cols-12 md:items-end md:py-20">
         <div className="md:col-span-7">
-          <div data-reveal className="flex gap-3"><span className="label text-accent">(04)</span><span className="label text-mute">Contact</span></div>
+          <div data-reveal><Pill>Contact</Pill></div>
           <h2 id="contact-title" data-words className="relative mt-4 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.055em]">
             <Words text={contact.heading} />
             <span aria-hidden className="bob absolute -top-10 right-[4%] hidden sm:block" style={{ ["--r" as string]: "-8deg" }}><PaperPlane className="w-20 text-fg md:w-24" /></span>
@@ -42,6 +44,9 @@ export function Contact() {
             <button onClick={copy} className="label inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-mute transition-colors hover:border-fg hover:text-fg" aria-live="polite">
               {copied ? <Check className="size-3.5 text-accent" /> : <Copy className="size-3.5" />} {copied ? "Copied" : "Copy email"}
             </button>
+            {profile.resume && (
+              <Button href={profile.resume} variant="ghost" download icon={<Download className="size-4" />}>Download CV</Button>
+            )}
           </div>
         </div>
 
@@ -52,11 +57,14 @@ export function Contact() {
               <figcaption className="label mt-3 text-mute">{quote.name} · {quote.company}</figcaption>
             </figure>
           )}
-          {profile.available && (
-            <p className="label mb-4 inline-flex items-center gap-2 text-fg">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}
-            </p>
-          )}
+          <p className="label mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-fg">
+            {profile.available && (
+              <span className="inline-flex items-center gap-2"><span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}</span>
+            )}
+            {profile.responseTime && (
+              <span className="inline-flex items-center gap-2 text-mute"><Clock className="size-3.5" /> {profile.responseTime}</span>
+            )}
+          </p>
           <ul className="grid grid-cols-2 gap-2">
             {profile.socials.map((s) => (
               <li key={s.label}>

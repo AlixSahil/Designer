@@ -64,8 +64,14 @@ export const profile = {
   location: "", // e.g. "Delhi, India". Leave empty to hide
   available: true,
   availabilityLabel: "Available for work",
-  email: "hello@yourdomain.com", // ← PLACEHOLDER: replace with your email
+  email: "hrithikpaswan973@gmail.com",
   emailSubject: "Project enquiry", // pre-fills the subject when someone clicks your email
+  /** Shown next to the availability badge in the contact area. */
+  responseTime: "Replies within 24h",
+  /** Your photo, e.g. "/media/hrithik.jpg" (square works best). Empty = HP monogram placeholder. */
+  photo: "",
+  /** Your CV/résumé PDF, e.g. "/media/Hrithik-Paswan-CV.pdf". The "Download CV" buttons appear once this is set. */
+  resume: "",
   socials: [
     // ← PLACEHOLDERS: replace each href with your own profile link. Delete a line to hide it.
     { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
@@ -116,7 +122,8 @@ export const longs: Edit[] = [
 /* ───────────────────────────── STORY (about) ───────────────────────────── */
 /** A short "about" next to your capabilities. Keep it to 2–3 sentences, in your own voice. */
 export const story = {
-  heading: "Behind every frame, there's a story.",
+  /** Wrap words in **double stars** to make them bold; the rest is set light. */
+  heading: "Behind every frame, there's a **story.**",
   text:
     "I'm Hrithik, a motion designer and video editor. I build every video like a story: a hook that earns the next second, a rhythm that carries you through, and an ending that lands. Timing, transitions and sound are where I sweat the details, and every project pushes my craft a little further.",
 };
@@ -136,6 +143,15 @@ export const capabilities: { title: string; icon: CapIconName }[] = [
   // { title: "Kinetic Typography", icon: "bolt" },
   // { title: "Product Animation", icon: "sparkle" },
   // { title: "Graphic Design", icon: "star" },
+];
+
+/* ───────────────────────────── SKILL BARS ─────────────────────────────── */
+/** Proficiency bars in the About section. `level` is 0–100; `fill` is the bar colour. */
+export const skills: { name: string; level: number; fill: string }[] = [
+  { name: "Photoshop", level: 90, fill: "#BFE3FF" },
+  { name: "Illustrator", level: 80, fill: "#FFD9A8" },
+  { name: "Premiere Pro", level: 90, fill: "#D9CCFF" },
+  { name: "After Effects", level: 80, fill: "#FFCFE6" },
 ];
 
 /* ──────────────────────────── TOOLS (moving banner) ────────────────────── */
@@ -163,7 +179,7 @@ export const testimonials: { quote: string; name: string; company: string; proje
 /* ──────────────────────────────── CONTACT ──────────────────────────────── */
 
 export const contact = {
-  heading: "Let's make it move.",
+  heading: "Let's make it **move.**", // **bold** words, the rest light
   copy: "Have an idea, a project, or a story worth bringing to life? Let's create something memorable.",
   tagline: "Made with intention. Designed to move.",
 };
