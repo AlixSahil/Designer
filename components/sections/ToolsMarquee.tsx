@@ -65,7 +65,12 @@ export function ToolsMarquee() {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden}>
       {items.map((t, i) => (
         <li key={i} className="flex items-center gap-4 px-7 md:gap-5 md:px-10">
-          <ToolTile short={t.short} bg={t.bg} fg={t.fg} />
+          {t.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- small static SVG logos
+            <img src={t.logo} alt="" width={52} height={52} loading="eager" decoding="async" className="h-[52px] w-[52px] shrink-0 object-contain" />
+          ) : (
+            <ToolTile short={t.short} bg={t.bg} fg={t.fg} />
+          )}
           <span className="whitespace-nowrap font-display text-xl font-medium tracking-[-0.02em] md:text-2xl">{t.name}</span>
           <span className="ml-7 text-accent md:ml-10" aria-hidden>✳</span>
         </li>

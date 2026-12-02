@@ -258,7 +258,7 @@ These optional fields add a case study. **Only fill in what's true; anything lef
 
 All in `content/site.ts`:
 
-- **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, short, bg, fg }`: `short` is the 2-letter tile and `bg`/`fg` its colours. It lists Photoshop, Illustrator, Premiere Pro, After Effects, Claude, Gemini, Kling AI, Seedance and Higgsfield. Add a line to add a tool, delete a line to remove one, or delete every line to hide the banner.
+- **`tools`**: the **moving banner** under the first screen. Each tool is `{ name, logo, short, bg, fg }`: `logo` is the official logo file in `public/media/tools/` (see the README there for sources); without a logo, a 2-letter tile is drawn from `short`, `bg` and `fg`. It lists Photoshop, Illustrator, Premiere Pro, After Effects, Claude, Gemini, Kling AI, Seedance and Higgsfield. Add a line to add a tool, delete a line to remove one, or delete every line to hide the banner.
 - **`story`**: the short "About" text (`heading` + 2–3 sentences). Rewrite it in your own voice.
 - **`skills`**: the proficiency bars under the About text. Each is `{ name, level, fill }`: `level` is 0–100 and `fill` is the bar colour.
 - **Bold words in headings:** in `story.heading` and `contact.heading`, wrap words in double stars to make them bold, e.g. `"Let's make it **move.**"`; the other words are set light. Section titles work the same way (`title="Short **form**"` in `components/sections/ShortForm.tsx`).

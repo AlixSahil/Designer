@@ -156,20 +156,21 @@ export const skills: { name: string; level: number; fill: string }[] = [
 /* ──────────────────────────── TOOLS (moving banner) ────────────────────── */
 /**
  * The software shown in the moving banner under the first screen.
- * Keep only what you actually use; uncomment more below. Delete every line to hide the banner.
- * `short` is the 2-letter tile, `bg`/`fg` are the tile colours.
+ * `logo` is the official logo (SVG/PNG in public/media/tools/). If a tool has no logo,
+ * a 2-letter tile is drawn instead from `short`, `bg` and `fg`.
+ * Add a line to add a tool, delete a line to remove one, delete all to hide the banner.
  */
-export const tools: { name: string; short: string; bg: string; fg: string }[] = [
-  { name: "Adobe Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
-  { name: "Adobe Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
-  { name: "Adobe Premiere Pro", short: "Pr", bg: "#00005B", fg: "#9999FF" },
-  { name: "Adobe After Effects", short: "Ae", bg: "#00005B", fg: "#9999FF" },
-  { name: "Claude", short: "Cl", bg: "#2A1810", fg: "#E8825A" },
-  { name: "Gemini", short: "Ge", bg: "#0E1A33", fg: "#8AB4F8" },
-  { name: "Kling AI", short: "Kl", bg: "#10251C", fg: "#4ADE9B" },
-  { name: "Seedance", short: "Sd", bg: "#0B2230", fg: "#3FD0E0" },
-  { name: "Higgsfield", short: "Hf", bg: "#1E1A08", fg: "#E8E15A" },
-]
+export const tools: { name: string; logo?: string; short: string; bg: string; fg: string }[] = [
+  { name: "Adobe Photoshop", logo: "/media/tools/photoshop.svg", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
+  { name: "Adobe Illustrator", logo: "/media/tools/illustrator.svg", short: "Ai", bg: "#330000", fg: "#FF9A00" },
+  { name: "Adobe Premiere Pro", logo: "/media/tools/premiere-pro.svg", short: "Pr", bg: "#00005B", fg: "#9999FF" },
+  { name: "Adobe After Effects", logo: "/media/tools/after-effects.svg", short: "Ae", bg: "#00005B", fg: "#9999FF" },
+  { name: "Claude", logo: "/media/tools/claude.svg", short: "Cl", bg: "#2A1810", fg: "#E8825A" },
+  { name: "Gemini", logo: "/media/tools/gemini.svg", short: "Ge", bg: "#0E1A33", fg: "#8AB4F8" },
+  { name: "Kling AI", logo: "/media/tools/kling.svg", short: "Kl", bg: "#10251C", fg: "#4ADE9B" },
+  { name: "Seedance", logo: "/media/tools/seedance.svg", short: "Sd", bg: "#0B2230", fg: "#3FD0E0" },
+  { name: "Higgsfield", logo: "/media/tools/higgsfield.svg", short: "Hf", bg: "#1E1A08", fg: "#E8E15A" },
+];
 
 /* ───────────────────────────── TESTIMONIALS ────────────────────────────── */
 /** Only genuine quotes. While empty nothing shows; the first quote appears in the contact area. */
