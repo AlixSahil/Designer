@@ -9,9 +9,10 @@
   --color-mute: #96969a;     /* secondary text */
   --color-dim: #5a5a5e;
   --color-line: rgba(244, 241, 234, 0.1);
-  --color-acid: #d9ff3f;     /* accent fill (buttons, dots) */
-  --color-accent: #d9ff3f;   /* accent text */
-  --color-on-acid: #0b0b0d;  /* text on accent fill */
+  --color-acid: #7c5cff;     /* accent fill (buttons, dots): electric violet */
+  --color-accent: #a897ff;   /* accent text (lighter, readable on dark) */
+  --color-on-acid: #ffffff;  /* text on accent fill */
+  --color-mark: #6d4aff;     /* highlighter behind headline words */
 
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -32,7 +33,9 @@
   --color-mute: #6b6b70;     /* secondary text */
   --color-dim: #a6a49e;
   --color-line: rgba(18, 18, 20, 0.12);
-  --color-accent: #4e6b00;   /* green for text (readable on light) */
+  --color-acid: #6d4aff;     /* accent fill */
+  --color-accent: #5b3df5;   /* accent text (readable on light) */
+  --color-mark: #d9d0ff;     /* soft lavender highlighter */
   color-scheme: light;
 }
 :root { color-scheme: dark; }

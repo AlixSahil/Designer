@@ -90,14 +90,14 @@ export const showreel: Edit = {
     // video: { type: "youtube", id: "YOUR_VIDEO_ID" },
     // poster: "/media/showreel.jpg",
     // preview: { mp4: "/media/showreel-preview.mp4" },
-    art: { variant: "lines", tint: "#D9FF3F", label: "REEL" },
+    art: { variant: "lines", tint: "#8B7BFF", label: "REEL" },
   },
 };
 
 /* ─────────────────────── SHORT FORM (vertical 9:16) ────────────────────── */
 
 export const shorts: Edit[] = [
-  { id: "s1", title: "Hook in One", category: "Reel", duration: "0:12", media: { art: { variant: "rings", tint: "#D9FF3F", label: "01" } } },
+  { id: "s1", title: "Hook in One", category: "Reel", duration: "0:12", media: { art: { variant: "rings", tint: "#8B7BFF", label: "01" } } },
   { id: "s2", title: "Type Drop", category: "Kinetic Type", duration: "0:09", media: { art: { variant: "type", tint: "#F4F1EA", label: "02" } } },
   { id: "s3", title: "Product Spin", category: "Product", duration: "0:15", media: { art: { variant: "orb", tint: "#C9A2FF", label: "03" } } },
   { id: "s4", title: "Cut to Beat", category: "Edit", duration: "0:20", media: { art: { variant: "bars", tint: "#9AD0FF", label: "04" } } },
@@ -109,7 +109,7 @@ export const shorts: Edit[] = [
 export const longs: Edit[] = [
   { id: "l1", title: "Launch Film", category: "Brand Film", duration: "2:10", year: "2026", media: { art: { variant: "frame", tint: "#FF8A8A", label: "LF" } } },
   { id: "l2", title: "The Making Of", category: "Documentary Edit", duration: "6:40", year: "2025", media: { art: { variant: "bars", tint: "#9AD0FF", label: "MO" } } },
-  { id: "l3", title: "Company Story", category: "Corporate", duration: "3:15", year: "2025", media: { art: { variant: "lines", tint: "#D9FF3F", label: "CS" } } },
+  { id: "l3", title: "Company Story", category: "Corporate", duration: "3:15", year: "2025", media: { art: { variant: "lines", tint: "#8B7BFF", label: "CS" } } },
   { id: "l4", title: "Season Promo", category: "Promo", duration: "1:30", year: "2024", media: { art: { variant: "type", tint: "#F4F1EA", label: "SP" } } },
 ];
 

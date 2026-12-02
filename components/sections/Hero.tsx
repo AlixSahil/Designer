@@ -117,7 +117,7 @@ export function Hero() {
           <Sticker rotate={0} icon={<Scissors />}>Video Editing</Sticker>
         </Doodle>
         <Doodle depth={0.8} r={-6} className="right-[6%] top-[12%] lg:left-[30%] lg:right-auto lg:top-[16%]" delay={1.25}>
-          <Sparkle className="size-7 md:size-9" fill="#D9FF3F" />
+          <Sparkle className="size-7 md:size-9" fill="#B9A8FF" />
         </Doodle>
         <Doodle depth={1.8} r={-14} className="bottom-[7%] left-[33%] hidden lg:block" delay={1.3}>
           <PenTool className="size-16 text-fg" />
@@ -146,7 +146,7 @@ export function Hero() {
               {l2Lead && "\u00A0"}
               {/* Last word sits on a lime highlighter stroke */}
               <span className="relative isolate inline-block">
-                <span className="wipe absolute inset-x-[-0.08em] bottom-[0.1em] -z-10 h-[0.36em] -rotate-1 rounded-sm bg-acid" style={{ ["--d" as string]: "0.9s" }} />
+                <span className="wipe absolute inset-x-[-0.08em] bottom-[0.1em] -z-10 h-[0.36em] -rotate-1 rounded-sm bg-mark" style={{ ["--d" as string]: "0.9s" }} />
                 <Chars text={l2Last} start={l1.length + l2Lead.length + 1} />
               </span>
             </span>

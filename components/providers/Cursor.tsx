@@ -47,6 +47,13 @@ export function Cursor() {
     // After a click the page under the pointer may change (pop-ups opening/closing).
     const reeval = () => setTimeout(() => last.x >= 0 && evaluate(document.elementFromPoint(last.x, last.y)), 120);
     window.addEventListener("click", reeval);
+    // Scrolling moves the page under a still pointer, so re-check what's under it.
+    let scrollTick = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(scrollTick);
+      scrollTick = requestAnimationFrame(() => last.x >= 0 && evaluate(document.elementFromPoint(last.x, last.y)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const leave = () => { gsap.to([dot.current, ring.current], { autoAlpha: 0, duration: 0.3 }); shown = false; };
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
@@ -54,6 +61,8 @@ export function Cursor() {
       document.documentElement.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
       window.removeEventListener("click", reeval);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(scrollTick);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
   }, [on]);

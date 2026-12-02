@@ -281,11 +281,12 @@ At the top of the file:
 --color-ink-2: #141416;   /* secondary background */
 --color-fg: #f4f1ea;      /* warm white text */
 --color-mute: #96969a;    /* secondary text */
---color-acid: #d9ff3f;    /* accent fill (buttons, dots) */
---color-accent: #d9ff3f;  /* accent text */
+--color-acid: #7c5cff;    /* accent fill (buttons, dots): electric violet */
+--color-accent: #a897ff;  /* accent text */
+--color-mark: #6d4aff;    /* highlighter behind "motion." */
 ```
 
-Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so green text stays readable on the light background.
+Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so violet text stays readable on the light background, and `--color-mark` is a soft lavender. To change the accent colour, change `--color-acid`, `--color-accent` and `--color-mark` in **both** blocks (and the play-button colour in `app/icon1.svg`).
 
 ### Day / night mode
 

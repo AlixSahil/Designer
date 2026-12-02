@@ -189,8 +189,8 @@ export function VideoPlayer({
               value={time}
               onChange={(e) => { if (vid.current) vid.current.currentTime = Number(e.target.value); }}
               aria-label="Seek"
-              className="h-1 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-[#D9FF3F] [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-acid"
-              style={{ background: `linear-gradient(to right, #D9FF3F ${dur ? (time / dur) * 100 : 0}%, rgba(255,255,255,.2) 0)` }}
+              className="h-1 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-[var(--color-acid)] [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-acid"
+              style={{ background: `linear-gradient(to right, var(--color-acid) ${dur ? (time / dur) * 100 : 0}%, rgba(255,255,255,.2) 0)` }}
             />
             <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:text-acid">
               {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
