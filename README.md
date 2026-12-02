@@ -280,23 +280,23 @@ All in `content/site.ts`:
 
 ## Changing colours (`app/globals.css`)
 
-At the top of the file:
+At the top of the file (the **light** palette, which is the default look):
 
 ```css
---color-ink: #0b0b0d;     /* page background */
---color-ink-2: #141416;   /* secondary background */
---color-fg: #f4f1ea;      /* warm white text */
---color-mute: #96969a;    /* secondary text */
---color-acid: #7c5cff;    /* accent fill (buttons, dots): electric violet */
---color-accent: #a897ff;  /* accent text */
---color-mark: #6d4aff;    /* highlighter behind "motion." */
+--color-ink: #f7f6f2;     /* page background */
+--color-ink-2: #eeece6;   /* cards, media wells */
+--color-fg: #121214;      /* text */
+--color-mute: #6b6b70;    /* secondary text */
+--color-acid: #6d4aff;    /* accent fill (buttons, dots): electric violet */
+--color-accent: #5b3df5;  /* accent text */
+--color-mark: #d9d0ff;    /* lavender highlighter behind "motion." */
 ```
 
-Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so violet text stays readable on the light background, and `--color-mark` is a soft lavender. To change the accent colour, change `--color-acid`, `--color-accent` and `--color-mark` in **both** blocks .
+The **night** colours are just below, under `[data-theme="night"], .dark-card`. They're used when a visitor switches to night mode, and always for the dark contact/footer card. To change the accent colour, change `--color-acid`, `--color-accent` and `--color-mark` in **both** blocks.
 
 ### Day / night mode
 
-The site always opens in the **light (day) theme** for new visitors. The sun/moon button in the top bar switches to night mode, and the visitor's choice is remembered in their browser.
+The site **always opens in light mode**. The moon button in the top bar switches to night mode for the rest of that visit only; the next visit opens light again.
 
 ## Avoiding mistakes
 

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f7f6f2",
-  colorScheme: "dark light",
+  colorScheme: "light",
 };
 
-/** Runs before paint: light by default; applies a saved day/night choice. Marks the page as JS-enabled for reveals. */
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');d.dataset.theme=localStorage.getItem('theme-v2')||'day'}catch(e){var d=document.documentElement;d.classList.add('js');d.dataset.theme='day'}})()`;
+/** Runs before paint: always light on a fresh visit; a night choice lasts for the current visit only. Marks the page as JS-enabled for reveals. */
+const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');var t='day';try{localStorage.removeItem('theme');localStorage.removeItem('theme-v2');t=sessionStorage.getItem('theme')||'day'}catch(e){}d.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
