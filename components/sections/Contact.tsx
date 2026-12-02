@@ -6,6 +6,7 @@ import { contact, profile, testimonials } from "@/content/site";
 import { Words } from "@/components/ui/Words";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { PaperPlane, Sparkle } from "@/components/ui/Doodles";
 
 /** Contact + footer in one compact band. */
 export function Contact() {
@@ -21,8 +22,10 @@ export function Contact() {
       <div className="gutter grid gap-10 py-14 md:grid-cols-12 md:items-end md:py-20">
         <div className="md:col-span-7">
           <div data-reveal className="flex gap-3"><span className="label text-accent">(04)</span><span className="label text-mute">Contact</span></div>
-          <h2 id="contact-title" data-words className="mt-4 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.055em]">
+          <h2 id="contact-title" data-words className="relative mt-4 font-display text-[clamp(2.75rem,7vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.055em]">
             <Words text={contact.heading} />
+            <span aria-hidden className="bob absolute -top-10 right-[4%] hidden sm:block" style={{ ["--r" as string]: "-8deg" }}><PaperPlane className="w-20 text-fg md:w-24" /></span>
+            <span aria-hidden className="bob absolute -bottom-2 left-[52%] hidden md:block" style={{ ["--r" as string]: "12deg", ["--bd" as string]: "1.5s" }}><Sparkle className="size-8 text-fg" fill="#FFD66B" /></span>
           </h2>
           <p data-reveal className="mt-5 max-w-md leading-relaxed text-mute">{contact.copy}</p>
           <div data-reveal className="mt-7 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "0.1s" }}>

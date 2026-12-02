@@ -18,6 +18,8 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Colours | `app/globals.css` |
 | Fonts | `app/layout.tsx` |
 | Logo (top left) | `components/ui/Logo.tsx` |
+| Background doodles (stickers, sparkles, pen tool…) | positions in `components/sections/Hero.tsx`; drawings in `components/ui/Doodles.tsx` |
+| Tools banner speed | `SPEED` in `components/sections/ToolsMarquee.tsx` (pixels per second) |
 | Browser-tab icon and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
 
 > **Rule of thumb:** open `content/site.ts` first. Almost every update is there.
@@ -283,11 +285,11 @@ At the top of the file:
 --color-accent: #d9ff3f;  /* accent text */
 ```
 
-The **day** colours are just below, under `[data-theme="day"]`. `--color-accent` is darker there so green text stays readable on the light background.
+Those are the **night** colours. The **day** colours (the default light look) are just below, under `[data-theme="day"]`. `--color-accent` is darker there so green text stays readable on the light background.
 
 ### Day / night mode
 
-The site opens in **night (dark) mode**. The sun/moon button in the top bar switches to day mode, and the visitor's choice is remembered in their browser.
+The site opens in the **light (day) theme**. The sun/moon button in the top bar switches to night mode, and the visitor's choice is remembered in their browser.
 
 ## Avoiding mistakes
 

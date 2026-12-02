@@ -1,42 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Play, Pause } from "lucide-react";
 import { shorts, type Edit } from "@/content/site";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Sparkle } from "@/components/ui/Doodles";
 import { useViewer } from "@/components/ui/Viewer";
 
-/* Desktop: a staggered row of different widths and heights that drift at different speeds. */
-const layout = [
-  { w: "md:w-[19%]", mt: "md:mt-0", speed: -3 },
-  { w: "md:w-[19%]", mt: "md:mt-8", speed: 3 },
-  { w: "md:w-[19%]", mt: "md:mt-0", speed: -2 },
-  { w: "md:w-[19%]", mt: "md:mt-8", speed: 3 },
-  { w: "md:w-[19%]", mt: "md:mt-0", speed: -3 },
-];
-
+/** Desktop: five equal cards on one aligned row. Phones: swipeable row. */
 export function ShortForm() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray<HTMLElement>(".sf-item").forEach((el) => {
-        gsap.to(el, { yPercent: Number(el.dataset.speed), ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-    });
-    return () => mm.revert();
-  }, { scope: root });
-
   return (
-    <section ref={root} id="short-form-section" className="pt-20 md:pt-28" aria-labelledby="short-form">
+    <section id="short-form-section" className="pt-20 md:pt-28" aria-labelledby="short-form">
       <div className="gutter">
-        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" />
+        <SectionHead id="short-form" index="(01)" label="Vertical · 9:16" title="Short Form" doodle={<span className="bob absolute left-[calc(100%+0.5rem)] top-[-0.25rem] block w-max" style={{ ["--r" as string]: "8deg" }}><Sparkle className="size-9 text-fg" /></span>} />
       </div>
-      <div className="gutter mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:mt-10 md:justify-between md:gap-0 md:overflow-visible md:pb-8" data-lenis-prevent-touch>
+      <div className="gutter mt-10 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:pb-0" data-lenis-prevent-touch>
         {shorts.map((s, i) => (
-          <div key={s.id} data-speed={layout[i % layout.length].speed} className={`sf-item w-[66vw] shrink-0 snap-start sm:w-[40vw] ${layout[i % layout.length].w} ${layout[i % layout.length].mt}`}>
+          <div key={s.id} className="w-[66vw] shrink-0 snap-start sm:w-[40vw] md:w-auto">
             <div data-mask style={{ ["--d" as string]: `${i * 0.08}s` }}>
               <ShortCard s={s} i={i} />
             </div>
