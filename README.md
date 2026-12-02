@@ -21,7 +21,7 @@ You don't need to know how to code. Almost every change happens in **one file**.
 | Logo (top left, and the avatar until you add a photo) | replace `public/media/logo.png` (square PNG, transparent background) |
 | Background doodles (stickers, sparkles, pen tool…) | positions in `components/sections/Hero.tsx`; drawings in `components/ui/Doodles.tsx` |
 | Tools banner speed | `SPEED` in `components/sections/ToolsMarquee.tsx` (pixels per second) |
-| Browser-tab icon and phone home-screen icon | `app/icon1.svg`, `app/icon2.png`, `app/apple-icon.png` |
+| Browser-tab icon and phone home-screen icon | `app/icon.png` (192×192) and `app/apple-icon.png` (180×180) |
 
 > **Rule of thumb:** open `content/site.ts` first. Almost every update is there.
 
