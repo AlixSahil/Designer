@@ -9,10 +9,14 @@ import { Story } from "@/components/sections/Story";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Cursor } from "@/components/providers/Cursor";
 import { ViewerProvider } from "@/components/ui/Viewer";
+import { PostersProvider } from "@/components/providers/Posters";
+import { getVimeoPosters } from "@/lib/vimeo-server";
 
 /** Compact on purpose: intro + reel → tools banner → short form → long form → story & capabilities → contact. */
-export default function Home() {
+export default async function Home() {
+  const posters = await getVimeoPosters();
   return (
+    <PostersProvider posters={posters}>
     <SmoothScroll>
       <ViewerProvider>
         <Nav />
@@ -28,5 +32,6 @@ export default function Home() {
         <Cursor />
       </ViewerProvider>
     </SmoothScroll>
+    </PostersProvider>
   );
 }

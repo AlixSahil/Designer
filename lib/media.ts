@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useBuildPosters } from "@/components/providers/Posters";
 import type { Media, VideoSource } from "@/content/site";
 
 export function youtubeEmbed(id: string, autoplay = true) {
@@ -25,17 +26,18 @@ export function vimeoEmbed(id: string, hash?: string, autoplay = true) {
  */
 export function useVimeoThumb(v?: VideoSource) {
   const id = v?.type === "vimeo" ? v.id : undefined;
+  const built = useBuildPosters();
   const [thumb, setThumb] = useState<string>();
   useEffect(() => {
-    if (!id) return;
+    if (!id || built[id]) return;
     let alive = true;
     fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(`https://vimeo.com/${id}`)}&width=1920`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (alive && d?.thumbnail_url) setThumb(d.thumbnail_url as string); })
       .catch(() => {});
     return () => { alive = false; };
-  }, [id]);
-  return thumb;
+  }, [id, built]);
+  return (id && built[id]) || thumb;
 }
 
 /** Best poster for a video: your own poster → YouTube thumbnail → Vimeo thumbnail. */

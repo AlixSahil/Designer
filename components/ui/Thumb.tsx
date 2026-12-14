@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 /**
- * Poster image. YouTube thumbnails load straight from YouTube (already optimised),
- * and if the high-res version doesn't exist (common for Shorts) it falls back to
- * the standard one instead of showing a broken image.
+ * Poster image. Images from other sites (YouTube, Vimeo, …) load straight from
+ * their source. A YouTube high-res thumbnail that doesn't exist falls back to the
+ * standard one; any other failure calls `onFail` so the caller can show artwork.
  */
-export function Thumb({ src, sizes, priority = false }: { src: string; sizes: string; priority?: boolean }) {
+export function Thumb({ src, sizes, priority = false, onFail }: { src: string; sizes: string; priority?: boolean; onFail?: () => void }) {
   const [current, setCurrent] = useState(src);
-  const isYouTube = current.includes("i.ytimg.com");
+  useEffect(() => setCurrent(src), [src]);
+  const external = /^https?:\/\//.test(current);
   return (
     <Image
       src={current}
@@ -18,9 +19,10 @@ export function Thumb({ src, sizes, priority = false }: { src: string; sizes: st
       fill
       sizes={sizes}
       priority={priority}
-      unoptimized={isYouTube}
+      unoptimized={external}
       onError={() => {
-        if (current.includes("maxresdefault")) setCurrent(current.replace("maxresdefault", "hqdefault"));
+        if (current.includes("i.ytimg.com") && current.includes("maxresdefault")) setCurrent(current.replace("maxresdefault", "hqdefault"));
+        else onFail?.();
       }}
       className="object-cover"
     />

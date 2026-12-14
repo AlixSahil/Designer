@@ -242,7 +242,7 @@ The section below Long Form. Each entry is a normal video entry; Vimeo works as 
   media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
 ```
 
-The Vimeo id is the number in the link (`vimeo.com/695749188`). For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add the second part as `hash: "abcdef"`. One video shows large and plays in place; with two or more they sit in a 2-column grid. Empty the list to hide the section.
+The Vimeo id is the number in the link (`vimeo.com/695749188`). The thumbnail is fetched from Vimeo automatically when the site is built (and again in the visitor's browser if needed). If Vimeo won't share it (for example because of the video's privacy settings), add your own: upload a 16:9 image to `public/media/` and set `poster: "/media/your-image.jpg"` in that entry's `media`. For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add the second part as `hash: "abcdef"`. One video shows large and plays in place; with two or more they sit in a 2-column grid. Empty the list to hide the section.
 
 ---
 

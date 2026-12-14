@@ -26,6 +26,7 @@ export function MediaFrame({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const poster = usePoster(media);
   const hasPreview = !!(media.preview?.mp4 || media.preview?.webm);
@@ -40,8 +41,8 @@ export function MediaFrame({
 
   return (
     <div className={`relative h-full w-full overflow-hidden bg-ink-2 ${className}`}>
-      {poster ? (
-        <Thumb src={poster} sizes={sizes} priority={priority} />
+      {poster && !thumbFailed ? (
+        <Thumb src={poster} sizes={sizes} priority={priority} onFail={() => setThumbFailed(true)} />
       ) : (
         <Artwork {...media.art} playing={playing} />
       )}

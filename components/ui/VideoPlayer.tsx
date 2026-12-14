@@ -39,6 +39,7 @@ export function VideoPlayer({
   const vid = useRef<HTMLVideoElement>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [started, setStarted] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -112,8 +113,8 @@ export function VideoPlayer({
               {media.preview?.webm && <source src={media.preview.webm} type="video/webm" />}
               {media.preview?.mp4 && <source src={media.preview.mp4} type="video/mp4" />}
             </video>
-          ) : poster ? (
-            <Thumb src={poster} sizes={sizes} />
+          ) : poster && !thumbFailed ? (
+            <Thumb src={poster} sizes={sizes} onFail={() => setThumbFailed(true)} />
           ) : (
             <Artwork {...media.art} />
           )}
