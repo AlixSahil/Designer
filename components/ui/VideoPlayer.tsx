@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { Media } from "@/content/site";
 import { youtubeEmbed, youtubeThumb } from "@/lib/media";
 import { Artwork } from "./Artwork";
+import { Thumb } from "./Thumb";
 
 const fmt = (s: number) => {
   if (!isFinite(s)) return "0:00";
@@ -112,7 +112,7 @@ export function VideoPlayer({
               {media.preview?.mp4 && <source src={media.preview.mp4} type="video/mp4" />}
             </video>
           ) : poster ? (
-            <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
+            <Thumb src={poster} sizes={sizes} />
           ) : (
             <Artwork {...media.art} />
           )}

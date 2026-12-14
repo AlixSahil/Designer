@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import type { Media } from "@/content/site";
 import { youtubeThumb } from "@/lib/media";
 import { Artwork } from "./Artwork";
+import { Thumb } from "./Thumb";
 
 /**
  * Poster + hover preview. Priority: preview clip → poster image → YouTube
@@ -41,7 +41,7 @@ export function MediaFrame({
   return (
     <div className={`relative h-full w-full overflow-hidden bg-ink-2 ${className}`}>
       {poster ? (
-        <Image src={poster} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+        <Thumb src={poster} sizes={sizes} priority={priority} />
       ) : (
         <Artwork {...media.art} playing={playing} />
       )}

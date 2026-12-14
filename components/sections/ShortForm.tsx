@@ -15,7 +15,7 @@ export function ShortForm() {
       <div className="gutter">
         <SectionHead id="short-form" label="Short form · 9:16" title="Short **form**" doodle={<span className="bob absolute left-[calc(100%+0.5rem)] top-[-0.25rem] block w-max" style={{ ["--r" as string]: "8deg" }}><Sparkle className="size-9 text-fg" /></span>} />
       </div>
-      <div className="gutter mt-10 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:pb-0" data-lenis-prevent-touch>
+      <div className="gutter mt-10 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-6 [scrollbar-width:none] md:grid md:gap-5 md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] md:overflow-visible md:pb-0" data-lenis-prevent-touch style={{ ["--cols" as string]: Math.min(Math.max(shorts.length, 3), 5) }}>
         {shorts.map((s, i) => (
           <div key={s.id} className="w-[66vw] shrink-0 snap-start sm:w-[40vw] md:w-auto">
             <div data-mask style={{ ["--d" as string]: `${i * 0.08}s` }}>
@@ -52,7 +52,7 @@ function ShortCard({ s, i }: { s: Edit; i: number }) {
         </div>
         <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/30" />
         <span className="label absolute left-3 top-3 text-white/70">{String(i + 1).padStart(2, "0")}</span>
-        <span className="label absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{s.duration}</span>
+        {s.duration && <span className="label absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{s.duration}</span>}
         <span className="absolute bottom-4 left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-acid text-on-acid transition-all duration-500 ease-[var(--ease-expo)] md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
           <Play className="size-4 translate-x-px" fill="currentColor" />
         </span>

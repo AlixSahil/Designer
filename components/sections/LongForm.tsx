@@ -52,7 +52,7 @@ function Project({ p, i }: { p: Edit; i: number }) {
             <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-500 ease-[var(--ease-expo)] group-hover:scale-110 group-hover:border-acid group-hover:bg-acid group-hover:text-on-acid">
               <Play className="size-5 translate-x-0.5" fill="currentColor" />
             </span>
-            <span className="label absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{p.duration}</span>
+            {p.duration && <span className="label absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-sm">{p.duration}</span>}
           </div>
         </div>
       </button>

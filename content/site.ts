@@ -10,8 +10,7 @@
  *    - `preview`  short muted clip that plays on hover: { mp4: "/media/hook.mp4" }
  *  Without a poster or preview, a generated placeholder visual (`art`) is shown.
  *
- *  ⚠️ PLACEHOLDERS: the video titles, durations and years below, the email and
- *  the social links are placeholders. Replace them with your real work and details.
+ *  The showreel is still a placeholder: add your reel's YouTube id under `showreel`.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -102,20 +101,20 @@ export const showreel: Edit = {
 /* ─────────────────────── SHORT FORM (vertical 9:16) ────────────────────── */
 
 export const shorts: Edit[] = [
-  { id: "s1", title: "Hook in One", category: "Reel", duration: "0:12", media: { art: { variant: "rings", tint: "#8B7BFF", label: "01" } } },
-  { id: "s2", title: "Type Drop", category: "Kinetic Type", duration: "0:09", media: { art: { variant: "type", tint: "#F4F1EA", label: "02" } } },
-  { id: "s3", title: "Product Spin", category: "Product", duration: "0:15", media: { art: { variant: "orb", tint: "#C9A2FF", label: "03" } } },
-  { id: "s4", title: "Cut to Beat", category: "Edit", duration: "0:20", media: { art: { variant: "bars", tint: "#9AD0FF", label: "04" } } },
-  { id: "s5", title: "Loop Study", category: "Motion", duration: "0:08", media: { art: { variant: "grid", tint: "#FFB86B", label: "05" } } },
+  // Titles are used by screen readers and the browser; durations show as a badge on the card ("" hides it).
+  { id: "s1", title: "Short edit 01", category: "Short form", duration: "", media: { video: { type: "youtube", id: "uP9OUuYt6Yc" }, art: { variant: "rings", tint: "#8B7BFF" } } },
+  { id: "s2", title: "Short edit 02", category: "Short form", duration: "", media: { video: { type: "youtube", id: "81YRNJDttxg" }, art: { variant: "type", tint: "#F4F1EA" } } },
+  { id: "s3", title: "Short edit 03", category: "Short form", duration: "", media: { video: { type: "youtube", id: "OwveCQ-lb0c" }, art: { variant: "orb", tint: "#C9A2FF" } } },
+  { id: "s4", title: "Short edit 04", category: "Short form", duration: "", media: { video: { type: "youtube", id: "mTuw5wDQ4Cw" }, art: { variant: "bars", tint: "#9AD0FF" } } },
 ];
 
 /* ─────────────────────── LONG FORM (horizontal 16:9) ───────────────────── */
 
 export const longs: Edit[] = [
-  { id: "l1", title: "Launch Film", category: "Brand Film", duration: "2:10", year: "2026", media: { art: { variant: "frame", tint: "#FF8A8A", label: "LF" } } },
-  { id: "l2", title: "The Making Of", category: "Documentary Edit", duration: "6:40", year: "2025", media: { art: { variant: "bars", tint: "#9AD0FF", label: "MO" } } },
-  { id: "l3", title: "Company Story", category: "Corporate", duration: "3:15", year: "2025", media: { art: { variant: "lines", tint: "#8B7BFF", label: "CS" } } },
-  { id: "l4", title: "Season Promo", category: "Promo", duration: "1:30", year: "2024", media: { art: { variant: "type", tint: "#F4F1EA", label: "SP" } } },
+  { id: "l1", title: "Long edit 01", category: "Long form", duration: "", media: { video: { type: "youtube", id: "oEt054VFoPY" }, art: { variant: "frame", tint: "#FF8A8A" } } },
+  { id: "l2", title: "Long edit 02", category: "Long form", duration: "", media: { video: { type: "youtube", id: "gTvWlOpGB1Q" }, art: { variant: "bars", tint: "#9AD0FF" } } },
+  { id: "l3", title: "Long edit 03", category: "Long form", duration: "", media: { video: { type: "youtube", id: "d-X2PLBM2l8" }, art: { variant: "lines", tint: "#8B7BFF" } } },
+  { id: "l4", title: "Long edit 04", category: "Long form", duration: "", media: { video: { type: "youtube", id: "AE5QFntFOxE" }, art: { variant: "type", tint: "#F4F1EA" } } },
 ];
 
 /* ───────────────────────────── STORY (about) ───────────────────────────── */
