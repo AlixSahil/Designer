@@ -113,10 +113,10 @@ export const shorts: Edit[] = [
 /* ─────────────────────── LONG FORM (horizontal 16:9) ───────────────────── */
 
 export const longs: Edit[] = [
-  { id: "l1", title: "Long edit 01", category: "Long form", duration: "", media: { video: { type: "youtube", id: "oEt054VFoPY" }, art: { variant: "frame", tint: "#FF8A8A" } } },
+  { id: "l1", title: "Long edit 01", category: "Long form", duration: "", media: { video: { type: "youtube", id: "AE5QFntFOxE" }, art: { variant: "frame", tint: "#FF8A8A" } } },
   { id: "l2", title: "Long edit 02", category: "Long form", duration: "", media: { video: { type: "youtube", id: "gTvWlOpGB1Q" }, art: { variant: "bars", tint: "#9AD0FF" } } },
-  { id: "l3", title: "Long edit 03", category: "Long form", duration: "", media: { video: { type: "youtube", id: "d-X2PLBM2l8" }, art: { variant: "lines", tint: "#8B7BFF" } } },
-  { id: "l4", title: "Long edit 04", category: "Long form", duration: "", media: { video: { type: "youtube", id: "AE5QFntFOxE" }, art: { variant: "type", tint: "#F4F1EA" } } },
+  { id: "l3", title: "Long edit 03", category: "Long form", duration: "", media: { video: { type: "youtube", id: "oEt054VFoPY" }, art: { variant: "lines", tint: "#8B7BFF" } } },
+  { id: "l4", title: "Long edit 04", category: "Long form", duration: "", media: { video: { type: "youtube", id: "d-X2PLBM2l8" }, art: { variant: "type", tint: "#F4F1EA" } } },
 ];
 
 /* ─────────────────────────── 3D ANIMATION (16:9) ─────────────────────────── */
