@@ -138,6 +138,7 @@ function ShortView({ index, go, close }: { index: number; go: (i: number) => voi
           <div data-in>
             <VideoPlayer
               key={s.id}
+              autoStart
               media={s.media}
               title={s.title}
               vertical
@@ -186,7 +187,7 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
       <TopBar label={`Project ${pad(index + 1)} / ${pad(n)}`} close={close} />
 
       <div data-in className="gutter pt-2">
-        <VideoPlayer key={p.id} media={p.media} title={p.title} sizes="100vw" className="rounded-lg" />
+        <VideoPlayer key={p.id} autoStart media={p.media} title={p.title} sizes="100vw" className="rounded-lg" />
       </div>
 
       {(story.length > 0 || (p.tools && p.tools.length > 0)) && (

@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { Expand, Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { Media } from "@/content/site";
 import { usePoster, vimeoEmbed, youtubeEmbed } from "@/lib/media";
 import { Artwork } from "./Artwork";
@@ -19,7 +19,15 @@ const fmt = (s: number) => {
  *  - File videos get custom controls (play/pause, scrub, time, mute, fullscreen).
  *  - YouTube videos load the YouTube player on click (YouTube's own controls).
  *  - Nothing heavy loads until someone presses play. Audio never autoplays.
+ *  - Only one video plays at a time: starting one stops every other player.
+ *  - `onExpand` adds a full-window button (top-right) that stops this player and
+ *    calls back, e.g. to open the full-window viewer.
  */
+
+/** Ask every player on the page to stop (except the one with `except` id). */
+export function stopAllVideos(except?: string) {
+  window.dispatchEvent(new CustomEvent("video:play", { detail: except ?? "" }));
+}
 export function VideoPlayer({
   media,
   title,
@@ -27,6 +35,8 @@ export function VideoPlayer({
   className = "",
   sizes = "100vw",
   placeholderNote = "Video coming soon",
+  autoStart = false,
+  onExpand,
 }: {
   media: Media;
   title: string;
@@ -34,7 +44,12 @@ export function VideoPlayer({
   className?: string;
   sizes?: string;
   placeholderNote?: string;
+  /** Start playing as soon as it mounts (used by the full-window viewer). */
+  autoStart?: boolean;
+  /** Shows a full-window button; called after this player stops. */
+  onExpand?: () => void;
 }) {
+  const uid = useId();
   const wrap = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,6 +70,30 @@ export function VideoPlayer({
   const playable = isYT || isVimeo || isFile;
   const poster = usePoster(media);
   const hasPreview = !!(media.preview?.mp4 || media.preview?.webm);
+
+  const start = useCallback(() => {
+    if (!playable) return;
+    stopAllVideos(uid);
+    setStarted(true);
+    setLoading(isFile);
+  }, [playable, isFile, uid]);
+
+  // Stop when another player starts (or when everything is asked to stop).
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === uid) return;
+      vid.current?.pause();
+      setStarted(false);
+      setPlaying(false);
+      setLoading(false);
+    };
+    window.addEventListener("video:play", onOther);
+    return () => window.removeEventListener("video:play", onOther);
+  }, [uid]);
+
+  useEffect(() => {
+    if (autoStart) start();
+  }, [autoStart, start]);
 
   const toggle = useCallback(() => {
     const el = vid.current;
@@ -103,7 +142,7 @@ export function VideoPlayer({
       {!started && (
         <button
           type="button"
-          onClick={() => playable && (setStarted(true), setLoading(isFile))}
+          onClick={start}
           aria-label={playable ? `Play ${title}` : `${title}: ${placeholderNote}`}
           data-cursor={playable ? "Play" : undefined}
           className={`absolute inset-0 block h-full w-full ${playable ? "" : "cursor-default"}`}
@@ -213,6 +252,17 @@ export function VideoPlayer({
             </button>
           </div>
         </>
+      )}
+      {onExpand && playable && (
+        <button
+          type="button"
+          onClick={() => { stopAllVideos(); onExpand(); }}
+          aria-label={`Open ${title} full window`}
+          data-cursor="Expand"
+          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-acid hover:text-on-acid"
+        >
+          <Expand className="size-4" strokeWidth={1.75} />
+        </button>
       )}
     </div>
   );

@@ -39,13 +39,26 @@ export function Cursor() {
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      // Over an embedded player (YouTube/Vimeo) the page can't track the mouse,
+      // so step aside and let the player's own cursor show.
+      if ((e.target as HTMLElement | null)?.tagName === "IFRAME") {
+        if (shown) { gsap.to([dot.current, ring.current], { autoAlpha: 0, duration: 0.2 }); shown = false; }
+        return;
+      }
       if (!shown) { gsap.to([dot.current, ring.current], { autoAlpha: 1, duration: 0.3 }); shown = true; }
       last = { x: e.clientX, y: e.clientY };
       dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
       evaluate(e.target as Element);
     };
     // After a click the page under the pointer may change (pop-ups opening/closing).
-    const reeval = () => setTimeout(() => last.x >= 0 && evaluate(document.elementFromPoint(last.x, last.y)), 120);
+    const check = () => {
+      if (last.x < 0) return;
+      const el = document.elementFromPoint(last.x, last.y);
+      if (el?.tagName === "IFRAME") { gsap.to([dot.current, ring.current], { autoAlpha: 0, duration: 0.2 }); shown = false; return; }
+      evaluate(el);
+    };
+    // Check again once pop-ups have finished animating in or out.
+    const reeval = () => { setTimeout(check, 120); setTimeout(check, 1000); };
     window.addEventListener("click", reeval);
     // Scrolling moves the page under a still pointer, so re-check what's under it.
     let scrollTick = 0;
