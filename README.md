@@ -289,7 +289,7 @@ All in `content/site.ts`:
 | Long Form | `components/sections/LongForm.tsx` |
 | Let's make it move. | `content/site.ts` → `contact.heading` |
 | My capabilities | `components/sections/Story.tsx` |
-| Nav links (Reel / Short form / Long form / About / Contact) | `components/sections/Nav.tsx` |
+| Nav links (Reel / Short form / Long form / 3D / About / Contact) | `components/sections/Nav.tsx` |
 
 ## Changing colours (`app/globals.css`)
 
