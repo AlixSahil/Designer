@@ -2,6 +2,7 @@ import { Nav } from "@/components/sections/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { ShortForm } from "@/components/sections/ShortForm";
 import { LongForm } from "@/components/sections/LongForm";
+import { Animation3D } from "@/components/sections/Animation3D";
 import { Contact } from "@/components/sections/Contact";
 import { ToolsMarquee } from "@/components/sections/ToolsMarquee";
 import { Story } from "@/components/sections/Story";
@@ -20,6 +21,7 @@ export default function Home() {
           <ToolsMarquee />
           <ShortForm />
           <LongForm />
+          <Animation3D />
           <Story />
         </main>
         <Contact />

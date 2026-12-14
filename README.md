@@ -233,6 +233,19 @@ export const showreel: Edit = {
 
 ---
 
+## 3D Animation (`content/site.ts` → `animations`)
+
+The section below Long Form. Each entry is a normal video entry; Vimeo works as well as YouTube:
+
+```ts
+{ id: "a1", title: "3D animation 01", category: "3D Animation", duration: "",
+  media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
+```
+
+The Vimeo id is the number in the link (`vimeo.com/695749188`). For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add the second part as `hash: "abcdef"`. One video shows large and plays in place; with two or more they sit in a 2-column grid. Empty the list to hide the section.
+
+---
+
 ## Project details (long form)
 
 Clicking a long-form project opens a full-screen project view. It always shows the title, category, year, duration, the video and related projects.

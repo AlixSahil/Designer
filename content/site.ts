@@ -5,6 +5,7 @@
  *  Every video accepts:
  *    - `video`    the full edit, opened in the player:
  *                   { type: "youtube", id: "dQw4w9WgXcQ" }   ← YouTube video id
+ *                   { type: "vimeo", id: "695749188" }       ← Vimeo video id
  *                   { type: "file", mp4: "/media/full.mp4" } ← your own file
  *    - `poster`   still image, e.g. "/media/hook-in-one.jpg" (files go in public/media)
  *    - `preview`  short muted clip that plays on hover: { mp4: "/media/hook.mp4" }
@@ -18,7 +19,8 @@ import type { ArtVariant } from "@/components/ui/Artwork";
 
 export type VideoSource =
   | { type: "file"; mp4?: string; webm?: string }
-  | { type: "youtube"; id: string };
+  | { type: "youtube"; id: string }
+  | { type: "vimeo"; id: string; hash?: string };
 
 export type Media = {
   poster?: string;
@@ -115,6 +117,12 @@ export const longs: Edit[] = [
   { id: "l2", title: "Long edit 02", category: "Long form", duration: "", media: { video: { type: "youtube", id: "gTvWlOpGB1Q" }, art: { variant: "bars", tint: "#9AD0FF" } } },
   { id: "l3", title: "Long edit 03", category: "Long form", duration: "", media: { video: { type: "youtube", id: "d-X2PLBM2l8" }, art: { variant: "lines", tint: "#8B7BFF" } } },
   { id: "l4", title: "Long edit 04", category: "Long form", duration: "", media: { video: { type: "youtube", id: "AE5QFntFOxE" }, art: { variant: "type", tint: "#F4F1EA" } } },
+];
+
+/* ─────────────────────────── 3D ANIMATION (16:9) ─────────────────────────── */
+/** Shown below Long Form. One video plays large; two or more sit in a grid. */
+export const animations: Edit[] = [
+  { id: "a1", title: "3D animation 01", category: "3D Animation", duration: "", media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
 ];
 
 /* ───────────────────────────── STORY (about) ───────────────────────────── */

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/content/site";
-import { youtubeThumb } from "@/lib/media";
+import { usePoster } from "@/lib/media";
 import { Artwork } from "./Artwork";
 import { Thumb } from "./Thumb";
 
@@ -27,7 +27,7 @@ export function MediaFrame({
   const video = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false);
   const [ready, setReady] = useState(false);
-  const poster = media.poster ?? (media.video?.type === "youtube" ? youtubeThumb(media.video.id) : undefined);
+  const poster = usePoster(media);
   const hasPreview = !!(media.preview?.mp4 || media.preview?.webm);
 
   useEffect(() => {

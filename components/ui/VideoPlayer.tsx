@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { Media } from "@/content/site";
-import { youtubeEmbed, youtubeThumb } from "@/lib/media";
+import { usePoster, vimeoEmbed, youtubeEmbed } from "@/lib/media";
 import { Artwork } from "./Artwork";
 import { Thumb } from "./Thumb";
 
@@ -49,9 +49,10 @@ export function VideoPlayer({
 
   const v = media.video;
   const isYT = v?.type === "youtube" && !!v.id;
+  const isVimeo = v?.type === "vimeo" && !!v.id;
   const isFile = v?.type === "file" && !!(v.mp4 || v.webm);
-  const playable = isYT || isFile;
-  const poster = media.poster ?? (v?.type === "youtube" ? youtubeThumb(v.id) : undefined);
+  const playable = isYT || isVimeo || isFile;
+  const poster = usePoster(media);
   const hasPreview = !!(media.preview?.mp4 || media.preview?.webm);
 
   const toggle = useCallback(() => {
@@ -132,6 +133,17 @@ export function VideoPlayer({
           src={youtubeEmbed(v.id)}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full"
+        />
+      )}
+
+      {/* ── Vimeo ── */}
+      {started && isVimeo && v?.type === "vimeo" && (
+        <iframe
+          src={vimeoEmbed(v.id, v.hash)}
+          title={title}
+          allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
           className="absolute inset-0 h-full w-full"
         />
