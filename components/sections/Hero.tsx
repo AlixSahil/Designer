@@ -169,7 +169,7 @@ export function Hero() {
           <div className="rise mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "0.55s" }}>
             <Button href="#short-form">Explore work</Button>
             {profile.resume && <Button href={profile.resume} variant="ghost" download icon={<Download className="size-4" />}>Download CV</Button>}
-            <Button href="#contact" variant="ghost">Contact</Button>
+            {profile.showHeroContactButton && <Button href="#contact" variant="ghost">Contact</Button>}
           </div>
 
           <div className="rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ ["--d" as string]: "0.75s" }}>
@@ -179,6 +179,7 @@ export function Hero() {
               </span>
             )}
             {profile.location && <span className="label text-mute">{profile.location}</span>}
+            {profile.socials.length > 0 && (
             <span className="flex gap-1.5">
               {profile.socials.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-fg hover:text-fg">
@@ -186,6 +187,7 @@ export function Hero() {
                 </a>
               ))}
             </span>
+            )}
           </div>
         </div>
 

@@ -133,14 +133,17 @@ export function Nav() {
           ))}
         </ul>
         <div className="space-y-5">
-          <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1} className="block font-display text-xl">{profile.email}</a>
-          <div className="flex gap-2">
+          {profile.showEmail && <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1} className="block font-display text-xl">{profile.email}</a>}
+          {profile.available && (
+            <span className="label inline-flex items-center gap-2 text-mute"><span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}</span>
+          )}
+          {profile.socials.length > 0 && <div className="flex gap-2">
             {profile.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} aria-label={s.label} className="flex h-11 w-11 items-center justify-center rounded-full border border-line">
                 <SocialIcon icon={s.icon} />
               </a>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </>

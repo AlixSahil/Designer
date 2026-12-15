@@ -114,6 +114,12 @@ export const profile = {
 - **Your photo:** put a square photo in `public/media/` (e.g. `hrithik.jpg`) and set `photo: "/media/hrithik.jpg"`. Until then the round avatar next to your name shows the HP monogram.
 - **Your CV:** it lives at `public/media/Hrithik-Paswan-Resume.pdf`. To update it, upload a new PDF with the **same name** (it replaces the old one), or upload a different file and change `resume:` to match. Set `resume: ""` to hide the Download CV buttons.
 - **`responseTime`**: the "Replies within 24h" line in the contact area. Set it to `""` to hide it.
+- **Hidden for now (turn back on in `profile`):**
+  - email + Copy email → `showEmail: true`
+  - Contact button in the hero → `showHeroContactButton: true`
+  - Download CV buttons → `resume: "/media/Hrithik-Paswan-Resume.pdf"` (the file is still there)
+  - social links → remove the `//` in front of each line in `socials`
+  - "Replies within 24h" → `responseTime: "Replies within 24h"`
 - **Remove a social link:** delete its whole line. `icon` must be one of `linkedin`, `instagram`, `behance`, `youtube`.
 - Social links appear in the hero, the mobile menu, the contact section and the footer automatically.
 

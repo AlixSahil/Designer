@@ -66,17 +66,26 @@ export const profile = {
   available: true,
   availabilityLabel: "Available for work",
   email: "hrithikpaswan973@gmail.com",
+  /** Show the email + "Copy email" in the contact area and phone menu. */
+  showEmail: false,
+  /** Show the "Contact" button next to "Explore work" in the hero. */
+  showHeroContactButton: false,
   emailSubject: "Project enquiry", // pre-fills the subject when someone clicks your email
   /** Shown next to the availability badge in the contact area. */
-  responseTime: "Replies within 24h",
+  responseTime: "", // e.g. "Replies within 24h" (shown only with a way to contact you)
   /** Your photo, e.g. "/media/hrithik.jpg" (square works best). Empty = HP monogram placeholder. */
   photo: "",
-  /** Your CV/résumé PDF, e.g. "/media/Hrithik-Paswan-CV.pdf". The "Download CV" buttons appear once this is set. */
-  resume: "/media/Hrithik-Paswan-Resume.pdf",
+  /**
+   * Your CV/résumé PDF. The "Download CV" buttons show only when this is set.
+   * The file is still in public/media; to bring the buttons back use:
+   * resume: "/media/Hrithik-Paswan-Resume.pdf",
+   */
+  resume: "",
+  /** Social links (hero, contact area, phone menu). Remove the // to show one again. */
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/motion_by_hritix/", icon: "instagram" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/hrithik-paswan", icon: "linkedin" },
-    { label: "YouTube", href: "https://www.youtube.com/@hrithikpaswan5738", icon: "youtube" },
+    // { label: "Instagram", href: "https://www.instagram.com/motion_by_hritix/", icon: "instagram" },
+    // { label: "LinkedIn", href: "https://www.linkedin.com/in/hrithik-paswan", icon: "linkedin" },
+    // { label: "YouTube", href: "https://www.youtube.com/@hrithikpaswan5738", icon: "youtube" },
     // { label: "Behance", href: "https://www.behance.net/your-profile", icon: "behance" },
   ] as Social[],
 };

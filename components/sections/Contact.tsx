@@ -30,7 +30,18 @@ export function Contact() {
             <span aria-hidden className="bob absolute -bottom-2 left-[52%] hidden md:block" style={{ ["--r" as string]: "12deg", ["--bd" as string]: "1.5s" }}><Sparkle className="size-8 text-fg" fill="#FFD66B" /></span>
           </h2>
           <p data-reveal className="mt-5 max-w-md leading-relaxed text-mute">{contact.copy}</p>
+          <p data-reveal className="label mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-fg" style={{ ["--d" as string]: "0.1s" }}>
+            {profile.available && (
+              <span className="inline-flex items-center gap-2"><span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}</span>
+            )}
+            {profile.responseTime && (
+              <span className="inline-flex items-center gap-2 text-mute"><Clock className="size-3.5" /> {profile.responseTime}</span>
+            )}
+          </p>
+          {(profile.showEmail || profile.resume) && (
           <div data-reveal className="mt-7 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "0.1s" }}>
+            {profile.showEmail && (
+              <>
             <Magnetic strength={0.15}>
               <a href={mailto} data-cursor="Email" className="group inline-flex items-center gap-2 font-display text-[clamp(1.4rem,3vw,2.5rem)] font-bold tracking-[-0.03em]">
                 <span className="relative">
@@ -44,12 +55,16 @@ export function Contact() {
             <button onClick={copy} className="label inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-mute transition-colors hover:border-fg hover:text-fg" aria-live="polite">
               {copied ? <Check className="size-3.5 text-accent" /> : <Copy className="size-3.5" />} {copied ? "Copied" : "Copy email"}
             </button>
+              </>
+            )}
             {profile.resume && (
               <Button href={profile.resume} variant="ghost" download icon={<Download className="size-4" />}>Download CV</Button>
             )}
           </div>
+          )}
         </div>
 
+        {(quote || profile.socials.length > 0) && (
         <div data-reveal className="md:col-span-5" style={{ ["--d" as string]: "0.2s" }}>
           {quote && (
             <figure className="mb-8">
@@ -57,14 +72,7 @@ export function Contact() {
               <figcaption className="label mt-3 text-mute">{quote.name} · {quote.company}</figcaption>
             </figure>
           )}
-          <p className="label mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-fg">
-            {profile.available && (
-              <span className="inline-flex items-center gap-2"><span className="pulse-dot h-1.5 w-1.5 rounded-full bg-acid" /> {profile.availabilityLabel}</span>
-            )}
-            {profile.responseTime && (
-              <span className="inline-flex items-center gap-2 text-mute"><Clock className="size-3.5" /> {profile.responseTime}</span>
-            )}
-          </p>
+          {profile.socials.length > 0 && (
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {profile.socials.map((s) => (
               <li key={s.label}>
@@ -75,7 +83,9 @@ export function Contact() {
               </li>
             ))}
           </ul>
+          )}
         </div>
+        )}
       </div>
 
       <div className="gutter flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-sm text-mute">
