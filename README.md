@@ -239,17 +239,18 @@ export const showreel: Edit = {
 
 ---
 
-## 3D Animation (`content/site.ts` → `animations`)
+## 3D Works (`content/site.ts` → `animations`)
 
-The section below Long Form. Each entry is a normal video entry; Vimeo works as well as YouTube:
+The "3D works" section below Long Form: a 2-column grid with a caption under each video. The caption is the entry's `category`:
 
 ```ts
-{ id: "a1", title: "3D animation 01", category: "3D Animation", duration: "",
-  media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
+{ id: "a2", title: "3D Camera Tracking", category: "3D Camera Tracking", duration: "",
+  media: { video: { type: "youtube", id: "9YnvKNr4DLA" }, art: { variant: "frame", tint: "#9AD0FF" } } },
 ```
 
-The Vimeo id is the number in the link (`vimeo.com/695749188`). The thumbnail is fetched from Vimeo automatically when the site is built (and again in the visitor's browser if needed). If Vimeo won't share it (for example because of the video's privacy settings), add your own: upload a 16:9 image to `public/media/` and set `poster: "/media/your-image.jpg"` in that entry's `media`. For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add the second part as `hash: "abcdef"`. One video shows large and plays in place; with two or more they sit in a 2-column grid. Empty the list to hide the section.
-
+- Vimeo works too: `video: { type: "vimeo", id: "695749188" }` (the number in the Vimeo link). For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add `hash: "abcdef"`.
+- An entry without `video` shows a "coming soon" frame. The two "3D Modelling, Texturing" entries are waiting for their links.
+- Vimeo thumbnails are fetched automatically. If one doesn't show (e.g. because of privacy settings), add your own image as `poster: "/media/your-image.jpg"`.
 ---
 
 ## Project details (long form)

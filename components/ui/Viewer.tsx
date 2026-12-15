@@ -3,15 +3,16 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
-import { longs, shorts, type Edit } from "@/content/site";
+import { animations, longs, shorts, type Edit } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { VideoPlayer } from "./VideoPlayer";
 import { MediaFrame } from "./MediaFrame";
 
-type Target = { kind: "short" | "long"; index: number } | null;
+type Target = { kind: "short" | "long" | "anim"; index: number } | null;
+const lists = { short: shorts, long: longs, anim: animations };
 const Ctx = createContext<(t: Target) => void>(() => {});
-/** open({ kind: "short" | "long", index }) from any card. */
+/** open({ kind: "short" | "long" | "anim", index }) from any card. */
 export const useViewer = () => useContext(Ctx);
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -78,7 +79,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
           ref={panel}
           role="dialog"
           aria-modal="true"
-          aria-label={(shown.kind === "short" ? shorts : longs)[shown.index]?.title}
+          aria-label={lists[shown.kind][shown.index]?.title}
           data-lenis-prevent
           className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-ink"
           style={{ clipPath: "inset(100% 0% 0% 0%)" }}
@@ -86,7 +87,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
           {shown.kind === "short" ? (
             <ShortView index={shown.index} go={(i) => setTarget({ kind: "short", index: i })} close={close} />
           ) : (
-            <ProjectView index={shown.index} go={(i) => setTarget({ kind: "long", index: i })} close={close} />
+            <ProjectView kind={shown.kind} index={shown.index} go={(i) => setTarget({ kind: shown.kind, index: i })} close={close} />
           )}
         </div>
       )}
@@ -171,10 +172,11 @@ function NavBtn({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void })
 
 /* ───────────── Long-form project view ───────────── */
 
-function ProjectView({ index, go, close }: { index: number; go: (i: number) => void; close: () => void }) {
-  const p: Edit = longs[index];
-  const n = longs.length;
-  const related = longs.map((l, i) => ({ l, i })).filter((x) => x.i !== index).slice(0, 3);
+function ProjectView({ kind, index, go, close }: { kind: "short" | "long" | "anim"; index: number; go: (i: number) => void; close: () => void }) {
+  const list = lists[kind];
+  const p: Edit = list[index];
+  const n = list.length;
+  const related = list.map((l, i) => ({ l, i })).filter((x) => x.i !== index).slice(0, 3);
   const story = [
     { label: "Overview", value: p.description },
     { label: "Creative objective", value: p.objective },
@@ -184,7 +186,7 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
 
   return (
     <div>
-      <TopBar label={`Project ${pad(index + 1)} / ${pad(n)}`} close={close} />
+      <TopBar label={`${kind === "anim" ? `3D works · ${p.category}` : "Project"} · ${pad(index + 1)} / ${pad(n)}`} close={close} />
 
       <div data-in className="gutter pt-2">
         <VideoPlayer key={p.id} autoStart media={p.media} title={p.title} sizes="100vw" className="rounded-lg" />
@@ -223,7 +225,7 @@ function ProjectView({ index, go, close }: { index: number; go: (i: number) => v
 
       <section className="mt-16 border-t border-line gutter py-14 md:mt-24">
         <div className="flex items-end justify-between gap-6">
-          <h3 className="font-display text-3xl font-bold tracking-tight md:text-5xl">More stories</h3>
+          <h3 className="font-display text-3xl font-bold tracking-tight md:text-5xl">{kind === "anim" ? "More 3D works" : "More stories"}</h3>
           <div className="flex gap-2">
             <NavBtn dir="prev" onClick={() => go((index - 1 + n) % n)} />
             <NavBtn dir="next" onClick={() => go((index + 1) % n)} />

@@ -128,10 +128,17 @@ export const longs: Edit[] = [
   { id: "l4", title: "Long edit 04", category: "Long form", duration: "", media: { video: { type: "youtube", id: "d-X2PLBM2l8" }, art: { variant: "type", tint: "#F4F1EA" } } },
 ];
 
-/* ─────────────────────────── 3D ANIMATION (16:9) ─────────────────────────── */
-/** Shown below Long Form. One video plays large; two or more sit in a grid. */
+/* ───────────────────────────── 3D WORKS (16:9) ──────────────────────────── */
+/**
+ * "3D Works" section below Long Form: a 2-column grid. `category` is the caption
+ * shown under each video. A video without `video` shows a "coming soon" frame.
+ */
 export const animations: Edit[] = [
-  { id: "a1", title: "3D animation 01", category: "3D Animation", duration: "", media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
+  { id: "a1", title: "3D Animation", category: "3D Animation", duration: "", media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
+  { id: "a2", title: "3D Camera Tracking", category: "3D Camera Tracking", duration: "", media: { video: { type: "youtube", id: "9YnvKNr4DLA" }, art: { variant: "frame", tint: "#9AD0FF" } } },
+  // ↓ Add the video links for these two: e.g. video: { type: "youtube", id: "VIDEO_ID" },
+  { id: "a3", title: "3D Modelling, Texturing 01", category: "3D Modelling, Texturing", duration: "", media: { art: { variant: "grid", tint: "#FFB86B" } } },
+  { id: "a4", title: "3D Modelling, Texturing 02", category: "3D Modelling, Texturing", duration: "", media: { art: { variant: "rings", tint: "#C9A2FF" } } },
 ];
 
 /* ───────────────────────────── STORY (about) ───────────────────────────── */
