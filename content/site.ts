@@ -102,7 +102,7 @@ export const showreel: Edit = {
   duration: "", // e.g. "1:30"
   year: "2026",
   media: {
-    // video: { type: "youtube", id: "YOUR_VIDEO_ID" },
+    video: { type: "youtube", id: "-E7et3C70xY" },
     // poster: "/media/showreel.jpg",
     // preview: { mp4: "/media/showreel-preview.mp4" },
     art: { variant: "lines", tint: "#8B7BFF", label: "REEL" },
