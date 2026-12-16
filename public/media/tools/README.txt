@@ -4,6 +4,9 @@ used here only to name the software used.
 Sources:
 - photoshop, illustrator, premiere-pro, after-effects, claude, gemini, higgsfield:
   Iconify "logos" collection (@iconify-json/logos, CC0), based on svgporn.com
+- maya: Simple Icons "autodeskmaya" (@iconify-json/simple-icons, CC0), coloured Maya teal #37A5CC
+- 3DEqualizer: no logo file; drawn as a lettered "3DE" tile (add 3dequalizer.svg here and a
+  `logo` for it in content/site.ts if you have the official logo)
 - kling: LobeHub Icons (@lobehub/icons-static-svg, MIT), "kling-color"
 - seedance: LobeHub Icons "bytedance-color", the ByteDance mark (Seedance is ByteDance's
   video model; no separate Seedance logo was available). Replace this file if you have

@@ -174,6 +174,8 @@ export const skills: { name: string; level: number; fill: string }[] = [
   { name: "Illustrator", level: 80, fill: "#FFD9A8" },
   { name: "Premiere Pro", level: 90, fill: "#D9CCFF" },
   { name: "After Effects", level: 80, fill: "#FFCFE6" },
+  { name: "Autodesk Maya", level: 80, fill: "#BDEBF2" },
+  { name: "3DEqualizer", level: 80, fill: "#FFE2A8" },
 ];
 
 /* ──────────────────────────── TOOLS (moving banner) ────────────────────── */
@@ -188,6 +190,8 @@ export const tools: { name: string; logo?: string; short: string; bg: string; fg
   { name: "Adobe Illustrator", logo: "/media/tools/illustrator.svg", short: "Ai", bg: "#330000", fg: "#FF9A00" },
   { name: "Adobe Premiere Pro", logo: "/media/tools/premiere-pro.svg", short: "Pr", bg: "#00005B", fg: "#9999FF" },
   { name: "Adobe After Effects", logo: "/media/tools/after-effects.svg", short: "Ae", bg: "#00005B", fg: "#9999FF" },
+  { name: "Autodesk Maya", logo: "/media/tools/maya.svg", short: "Ma", bg: "#0B2A33", fg: "#37A5CC" },
+  { name: "3DEqualizer", short: "3DE", bg: "#1B1F2A", fg: "#F5A524" }, // no official logo available: lettered tile
   { name: "Claude", logo: "/media/tools/claude.svg", short: "Cl", bg: "#2A1810", fg: "#E8825A" },
   { name: "Gemini", logo: "/media/tools/gemini.svg", short: "Ge", bg: "#0E1A33", fg: "#8AB4F8" },
   { name: "Kling AI", logo: "/media/tools/kling.svg", short: "Kl", bg: "#10251C", fg: "#4ADE9B" },
