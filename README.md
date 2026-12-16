@@ -249,7 +249,8 @@ The "3D works" section below Long Form: a 2-column grid with a caption under eac
 ```
 
 - Vimeo works too: `video: { type: "vimeo", id: "695749188" }` (the number in the Vimeo link). For an unlisted Vimeo link like `vimeo.com/123456/abcdef`, add `hash: "abcdef"`.
-- An entry without `video` shows a "coming soon" frame. The two "3D Modelling, Texturing" entries are waiting for their links.
+- **A still image** (a render) instead of a video: put the image in `public/media/3d/` and give the entry a `poster` but no `video`, e.g. `media: { poster: "/media/3d/my-render.jpg", art: {…} }`. It shows as a picture, and clicking it opens it full window. Use 16:9 images (e.g. 1920×1080).
+- An entry with neither `video` nor `poster` shows a "coming soon" frame.
 - Vimeo thumbnails are fetched automatically. If one doesn't show (e.g. because of privacy settings), add your own image as `poster: "/media/your-image.jpg"`.
 ---
 

@@ -136,9 +136,9 @@ export const longs: Edit[] = [
 export const animations: Edit[] = [
   { id: "a1", title: "3D Animation", category: "3D Animation", duration: "", media: { video: { type: "vimeo", id: "695749188" }, art: { variant: "orb", tint: "#8B7BFF" } } },
   { id: "a2", title: "3D Camera Tracking", category: "3D Camera Tracking", duration: "", media: { video: { type: "youtube", id: "9YnvKNr4DLA" }, art: { variant: "frame", tint: "#9AD0FF" } } },
-  // ↓ Add the video links for these two: e.g. video: { type: "youtube", id: "VIDEO_ID" },
-  { id: "a3", title: "3D Modelling, Texturing 01", category: "3D Modelling, Texturing", duration: "", media: { art: { variant: "grid", tint: "#FFB86B" } } },
-  { id: "a4", title: "3D Modelling, Texturing 02", category: "3D Modelling, Texturing", duration: "", media: { art: { variant: "rings", tint: "#C9A2FF" } } },
+  { id: "a3", title: "3D Modelling, Texturing 01", category: "3D Modelling, Texturing", duration: "", media: { video: { type: "youtube", id: "uvH_nGulxjM" }, art: { variant: "grid", tint: "#FFB86B" } } },
+  // A still render: `poster` with no `video` shows as a picture (click or the corner button opens it full window).
+  { id: "a4", title: "3D Modelling, Texturing 02", category: "3D Modelling, Texturing", duration: "", media: { poster: "/media/3d/modelling-texturing-02.jpg", art: { variant: "rings", tint: "#C9A2FF" } } },
 ];
 
 /* ───────────────────────────── STORY (about) ───────────────────────────── */

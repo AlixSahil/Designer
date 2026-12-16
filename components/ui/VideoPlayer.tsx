@@ -68,6 +68,8 @@ export function VideoPlayer({
   const isVimeo = v?.type === "vimeo" && !!v.id;
   const isFile = v?.type === "file" && !!(v.mp4 || v.webm);
   const playable = isYT || isVimeo || isFile;
+  /** A still image (a render or frame): `poster` set but no `video`. Shown as a picture, not a player. */
+  const isStill = !playable && !!media.poster;
   const poster = usePoster(media);
   const hasPreview = !!(media.preview?.mp4 || media.preview?.webm);
 
@@ -142,10 +144,10 @@ export function VideoPlayer({
       {!started && (
         <button
           type="button"
-          onClick={start}
-          aria-label={playable ? `Play ${title}` : `${title}: ${placeholderNote}`}
-          data-cursor={playable ? "Play" : undefined}
-          className={`absolute inset-0 block h-full w-full ${playable ? "" : "cursor-default"}`}
+          onClick={isStill ? () => onExpand?.() : start}
+          aria-label={playable ? `Play ${title}` : isStill ? (onExpand ? `Open ${title} full window` : title) : `${title}: ${placeholderNote}`}
+          data-cursor={playable ? "Play" : isStill && onExpand ? "View" : undefined}
+          className={`absolute inset-0 block h-full w-full ${playable || (isStill && onExpand) ? "" : "cursor-default"}`}
         >
           {hasPreview ? (
             <video autoPlay muted loop playsInline preload="metadata" poster={poster} className="absolute inset-0 h-full w-full object-cover">
@@ -157,11 +159,11 @@ export function VideoPlayer({
           ) : (
             <Artwork {...media.art} />
           )}
-          <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/20" />
-          <span className={`absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-500 ease-[var(--ease-expo)] md:h-24 md:w-24 ${playable ? "group-hover/player:scale-110 group-hover/player:border-acid group-hover/player:bg-acid group-hover/player:text-on-acid" : "opacity-40"}`}>
+          {!isStill && <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/20" />}
+          {!isStill && <span className={`absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur-sm transition-all duration-500 ease-[var(--ease-expo)] md:h-24 md:w-24 ${playable ? "group-hover/player:scale-110 group-hover/player:border-acid group-hover/player:bg-acid group-hover/player:text-on-acid" : "opacity-40"}`}>
             <Play className="size-7 translate-x-0.5" strokeWidth={1.5} fill="currentColor" />
-          </span>
-          {!playable && (
+          </span>}
+          {!playable && !isStill && (
             <span className="label absolute inset-x-0 bottom-5 text-center text-white/75">{placeholderNote}</span>
           )}
         </button>
@@ -253,7 +255,7 @@ export function VideoPlayer({
           </div>
         </>
       )}
-      {onExpand && playable && (
+      {onExpand && (playable || isStill) && (
         <button
           type="button"
           onClick={() => { stopAllVideos(); onExpand(); }}
