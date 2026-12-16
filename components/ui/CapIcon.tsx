@@ -8,6 +8,7 @@ const fills: Record<CapIconName, string> = {
   play: "#C9A2FF",
   heart: "#FFB3C7",
   bolt: "#FFB86B",
+  cube: "#BDEBF2",
 };
 
 export function CapIcon({ name, className = "size-5" }: { name: CapIconName; className?: string }) {
@@ -20,6 +21,13 @@ export function CapIcon({ name, className = "size-5" }: { name: CapIconName; cla
       {name === "play" && <><circle {...p} cx="12" cy="12" r="9" /><path {...p} fill="#141416" d="m10 8.5 5.5 3.5-5.5 3.5Z" /></>}
       {name === "heart" && <path {...p} d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" />}
       {name === "bolt" && <path {...p} d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6Z" />}
+      {name === "cube" && (
+        <>
+          <path {...p} d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z" />
+          <path {...p} fill="#FFFFFF" d="M12 2.8 20 7.2 12 11.6 4 7.2Z" />
+          <path {...p} fill="none" d="M12 11.6v9.6" />
+        </>
+      )}
     </svg>
   );
 }

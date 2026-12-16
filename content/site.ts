@@ -153,15 +153,16 @@ export const story = {
 /* ───────────────────────────── CAPABILITIES ────────────────────────────── */
 /**
  * The pill list under "My capabilities". Keep only what you actually offer.
- * icon: "sparkle" | "burst" | "star" | "play" | "heart" | "bolt"
+ * icon: "sparkle" | "burst" | "star" | "play" | "heart" | "bolt" | "cube"
  */
-export type CapIconName = "sparkle" | "burst" | "star" | "play" | "heart" | "bolt";
+export type CapIconName = "sparkle" | "burst" | "star" | "play" | "heart" | "bolt" | "cube";
 export const capabilities: { title: string; icon: CapIconName }[] = [
   { title: "Motion Design", icon: "sparkle" },
   { title: "Video Editing", icon: "burst" },
   { title: "Short-form Content", icon: "star" },
   { title: "Long-form Editing", icon: "play" },
   { title: "Visual Storytelling", icon: "heart" },
+  { title: "3D Modelling", icon: "cube" },
   // { title: "Kinetic Typography", icon: "bolt" },
   // { title: "Product Animation", icon: "sparkle" },
   // { title: "Graphic Design", icon: "star" },
